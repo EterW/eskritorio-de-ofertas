@@ -1,0 +1,9 @@
+pygame-ce==2.5.8
+pygame_gui==0.6.14
+SQLModel==0.0.50
+pydantic==2.14.4
+httpx==0.28.1
+psutil==7.2.2
+pytest==9.2.0
+pytest-asyncio==1.5.0
+openpyxl==3.1.2

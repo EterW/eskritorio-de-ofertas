@@ -1,0 +1,652 @@
+************* Module escritorio.ui.__init__
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[16:79]
+==escritorio.testes.test_metricas:[20:83]
+    data_dir = tmp_path / "dados"
+    reports_dir = tmp_path / "relatorios"
+    assets_dir = tmp_path / "assets"
+    settings_file = Path(__file__).resolve().parents[1] / "config" / "settings.json"
+    return Settings(
+        project_dir=tmp_path,
+        data_dir=data_dir,
+        reports_dir=reports_dir,
+        assets_dir=assets_dir,
+        db_path=data_dir / "teste.db",
+        log_path=data_dir / "logs" / "teste.log",
+        settings_file=settings_file,
+        ollama_host="http://127.0.0.1:11434",
+        ollama_url="http://127.0.0.1:11434/api",
+        ollama_timeout_seconds=1.0,
+        window_width=1280,
+        window_height=800,
+        min_scale=0.75,
+        max_scale=1.5,
+        default_scale=1.0,
+        monthly_goal=2000.0,
+        pocket_cap=150.0,
+        simulation_enabled=True,
+        log_level="INFO",
+        meta_access_token="",
+        hotmart_client_id="",
+        hotmart_client_secret="",
+        serpapi_key="",
+        meta_graph_version="v27.0",
+        coletores_publicos_habilitados=False,
+        coleta_intervalo_min=30,
+        coleta_intervalo_max=60,
+        agentes_reais_habilitados=False,
+        # FASE 1
+        groq_api_key="",
+        cloudflare_account_id="",
+        cloudflare_api_token="",
+        groq_modelo="llama-3.3-70b-versatile",
+        cloudflare_modelo="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        ia_modo="automatico",
+        ia_ordem=["groq", "cloudflare", "claude_code", "ollama"],
+        ia_provedores_habilitados=["ollama"],
+        manual_com_rede_de_seguranca=False,
+        ia_saldos={
+            "groq": {"unidade": "requisicoes", "saldo_inicial": 14400, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+            "cloudflare": {"unidade": "neurons", "saldo_inicial": 10000, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+            "claude_code": {"unidade": "requisicoes", "saldo_inicial": 200, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+        },
+        claude_code_max_por_hora=30,
+        claude_code_max_por_dia=200,
+        roteamento_ia={
+            "chat_diretor": ["groq", "cloudflare", "claude_code", "ollama"],
+            "copy_criativo": ["groq", "cloudflare", "claude_code", "ollama"],
+            "classificacao": ["groq", "cloudflare", "ollama"],
+            "conversa_ambiente": ["ollama"],
+            "ata_reuniao": ["groq", "cloudflare", "ollama"],
+            "dados_sensiveis": ["ollama"],
+        },
+    )
+
+
+@pytest.fixture()
+def engine(temp_settings: Settings): (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.analista_metricas:[115:153]
+==escritorio.agentes_reais.tendencias_real:[291:329]
+        self.runtime.status = status
+        self.runtime.current_task = action
+        self.runtime.last_action = action
+        self.repository.update_agent(
+            self.runtime.agent_id,
+            status=status,
+            current_task=action,
+            last_action=action,
+            paused=self.runtime.paused,
+        )
+        self.emit(
+            {
+                "agent_id": self.runtime.agent_id,
+                "status": status,
+                "current_task": action,
+                "last_action": action,
+                "paused": self.runtime.paused,
+            }
+        )
+
+    def toggle_pause(self) -> bool:
+        self.runtime.paused = not self.runtime.paused
+        status = "PARADO" if self.runtime.paused else "TRABALHANDO"
+        action = "Pausado pelo Diretor" if self.runtime.paused else "Retomado pelo Diretor"
+        self._update_status(status, action)
+        self.runtime._wake_event.set()
+        self.repository.add_agent_log(self.runtime.agent_id, action)
+        return self.runtime.paused
+
+    def get_status(self) -> dict[str, Any]:
+        return {
+            "agent_id": self.runtime.agent_id,
+            "status": self.runtime.status,
+            "current_task": self.runtime.current_task,
+            "last_action": self.runtime.last_action,
+            "paused": self.runtime.paused,
+            "cycle_count": self.runtime.cycle_count,
+            "last_analysis": self.runtime.last_analysis.isoformat() if self.runtime.last_analysis else None, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.analista_metricas:[115:152]
+==escritorio.agentes_reais.minerador_real:[220:257]
+        self.runtime.status = status
+        self.runtime.current_task = action
+        self.runtime.last_action = action
+        self.repository.update_agent(
+            self.runtime.agent_id,
+            status=status,
+            current_task=action,
+            last_action=action,
+            paused=self.runtime.paused,
+        )
+        self.emit(
+            {
+                "agent_id": self.runtime.agent_id,
+                "status": status,
+                "current_task": action,
+                "last_action": action,
+                "paused": self.runtime.paused,
+            }
+        )
+
+    def toggle_pause(self) -> bool:
+        self.runtime.paused = not self.runtime.paused
+        status = "PARADO" if self.runtime.paused else "TRABALHANDO"
+        action = "Pausado pelo Diretor" if self.runtime.paused else "Retomado pelo Diretor"
+        self._update_status(status, action)
+        self.runtime._wake_event.set()
+        self.repository.add_agent_log(self.runtime.agent_id, action)
+        return self.runtime.paused
+
+    def get_status(self) -> dict[str, Any]:
+        return {
+            "agent_id": self.runtime.agent_id,
+            "status": self.runtime.status,
+            "current_task": self.runtime.current_task,
+            "last_action": self.runtime.last_action,
+            "paused": self.runtime.paused,
+            "cycle_count": self.runtime.cycle_count, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[28:59]
+==escritorio.testes.test_director:[26:56]
+            ollama_host="http://127.0.0.1:11434",
+            ollama_url="http://127.0.0.1:11434/api",
+            ollama_timeout_seconds=1.0,
+            window_width=1280,
+            window_height=800,
+            min_scale=0.75,
+            max_scale=1.5,
+            default_scale=1.0,
+            monthly_goal=2000.0,
+            pocket_cap=150.0,
+            simulation_enabled=True,
+            log_level="INFO",
+            meta_access_token="",
+            hotmart_client_id="",
+            hotmart_client_secret="",
+            serpapi_key="",
+            meta_graph_version="v27.0",
+            coletores_publicos_habilitados=False,
+            coleta_intervalo_min=30,
+            coleta_intervalo_max=60,
+            agentes_reais_habilitados=False,
+            groq_api_key="",
+            cloudflare_account_id="",
+            cloudflare_api_token="",
+            groq_modelo="llama-3.3-70b-versatile",
+            cloudflare_modelo="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            ia_modo="automatico",
+            ia_ordem=["groq", "cloudflare", "claude_code", "ollama"],
+            ia_provedores_habilitados=["ollama"],
+            manual_com_rede_de_seguranca=False, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.test_director:[19:46]
+==escritorio.testes.test_fase0:[38:65]
+            project_dir=tmp_path,
+            data_dir=data_dir,
+            reports_dir=tmp_path / "relatorios",
+            assets_dir=tmp_path / "assets",
+            db_path=data_dir / "teste.db",
+            log_path=data_dir / "logs" / "teste.log",
+            settings_file=Path("config/settings.json"),
+            ollama_host="http://127.0.0.1:11434",
+            ollama_url="http://127.0.0.1:11434/api",
+            ollama_timeout_seconds=1.0,
+            window_width=1280,
+            window_height=800,
+            min_scale=0.75,
+            max_scale=1.5,
+            default_scale=1.0,
+            monthly_goal=2000.0,
+            pocket_cap=150.0,
+            simulation_enabled=True,
+            log_level="INFO",
+            meta_access_token="",
+            hotmart_client_id="",
+            hotmart_client_secret="",
+            serpapi_key="",
+            meta_graph_version="v27.0",
+            coletores_publicos_habilitados=False,
+            coleta_intervalo_min=30,
+            coleta_intervalo_max=60, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.coletores.meta_ads:[155:184]
+==escritorio.coletores.tiktok_cc:[169:198]
+            "Concursos/Público": ["concurso", "público", "publico", "estudar", "aprovação", "aprovacao"],
+        }
+        for niche, keywords in niche_keywords.items():
+            if any(kw in text_lower for kw in keywords):
+                return niche
+        return "Geral"
+
+    def _guess_category(self, niche: str) -> str:
+        categories = {
+            "Inglês": "educacao",
+            "Espanhol": "educacao",
+            "Emagrecimento": "saude",
+            "Finanças": "financas",
+            "Renda Extra": "financas",
+            "Afiliado/Marketing Digital": "negocios",
+            "Tráfego Pago": "negocios",
+            "Dropshipping/E-commerce": "negocios",
+            "Inteligência Artificial": "tecnologia",
+            "Automação/No-Code": "tecnologia",
+            "PLR/MRR": "negocios",
+            "Design/Canva": "tecnologia",
+            "Produtividade/Notion": "produtividade",
+            "Saúde/Estética": "saude",
+            "Relacionamento": "comportamento",
+            "Concursos/Público": "educacao",
+        }
+        return categories.get(niche, "geral")
+
+    def _estimate_ticket_from_ad(self, ad: dict) -> float: (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[50:79]
+==escritorio.testes.test_fase0:[67:98]
+        groq_api_key="",
+        cloudflare_account_id="",
+        cloudflare_api_token="",
+        groq_modelo="llama-3.3-70b-versatile",
+        cloudflare_modelo="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        ia_modo="automatico",
+        ia_ordem=["groq", "cloudflare", "claude_code", "ollama"],
+        ia_provedores_habilitados=["ollama"],
+        manual_com_rede_de_seguranca=False,
+        ia_saldos={
+            "groq": {"unidade": "requisicoes", "saldo_inicial": 14400, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+            "cloudflare": {"unidade": "neurons", "saldo_inicial": 10000, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+            "claude_code": {"unidade": "requisicoes", "saldo_inicial": 200, "periodo_reset": "diario", "hora_reset": "00:00", "limiar_troca": {"valor": 5, "tipo": "unidades"}},
+        },
+        claude_code_max_por_hora=30,
+        claude_code_max_por_dia=200,
+        roteamento_ia={
+            "chat_diretor": ["groq", "cloudflare", "claude_code", "ollama"],
+            "copy_criativo": ["groq", "cloudflare", "claude_code", "ollama"],
+            "classificacao": ["groq", "cloudflare", "ollama"],
+            "conversa_ambiente": ["ollama"],
+            "ata_reuniao": ["groq", "cloudflare", "ollama"],
+            "dados_sensiveis": ["ollama"],
+        },
+    )
+
+
+# ===== TESTES SETTINGS =====
+
+def test_settings_json_invalido_loga_erro_e_usa_padroes(tmp_path: Path, caplog):
+    """JSON inválido deve logar erro com linha/coluna e usar padrões.""" (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.coletores.hotmart:[299:328]
+==escritorio.coletores.meta_ads:[156:184]
+        }
+        for niche, keywords in niche_keywords.items():
+            if any(kw in text_lower for kw in keywords):
+                return niche
+        return "Geral"
+
+    def _guess_category(self, niche: str) -> str:
+        categories = {
+            "Inglês": "educacao",
+            "Espanhol": "educacao",
+            "Emagrecimento": "saude",
+            "Finanças": "financas",
+            "Renda Extra": "financas",
+            "Afiliado/Marketing Digital": "negocios",
+            "Tráfego Pago": "negocios",
+            "Dropshipping/E-commerce": "negocios",
+            "Inteligência Artificial": "tecnologia",
+            "Automação/No-Code": "tecnologia",
+            "PLR/MRR": "negocios",
+            "Design/Canva": "tecnologia",
+            "Produtividade/Notion": "produtividade",
+            "Saúde/Estética": "saude",
+            "Relacionamento": "comportamento",
+            "Concursos/Público": "educacao",
+        }
+        return categories.get(niche, "geral")
+
+    def _estimate_ticket_from_ad(self, ad: dict) -> float: (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.smoke_janela:[8:44]
+==escritorio.testes.smoke_janela_ui:[8:44]
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import pygame
+import pygame_gui
+
+from escritorio.ui.app import OfficeApp
+from escritorio.ui.theme import BASE_HEIGHT, BASE_WIDTH, COLORS
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from smoke_painel import SNAPSHOT  # noqa: E402
+
+
+def main() -> int:
+    pygame.init()
+    pygame.font.init()
+
+    app = OfficeApp.__new__(OfficeApp)
+    app.scale = 1.0
+    app.window = pygame.display.set_mode((BASE_WIDTH, BASE_HEIGHT))
+    app.manager = pygame_gui.UIManager((BASE_WIDTH, BASE_HEIGHT))
+    app.snapshot = dict(SNAPSHOT)
+    app.messages = [
+        {"role": "user", "content": "/coletar 8"},
+        {"role": "assistant", "content": "Coleta concluída: 8 ofertas, 5 validadas."},
+    ]
+    app.pending_chat = False
+    app.selected_id = None
+    app.agent_logs = []
+    app.last_log_refresh = 0.0
+    app.hitboxes = []
+    app.toast_message = "Coleta concluída: 8 oferta(s), 5 validada(s), 3 rejeitada(s)."
+    app.toast_tone = "ok"
+    app.toast_until = 1e12 (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[28:48]
+==escritorio.testes.test_fase0:[45:65]
+        ollama_host="http://127.0.0.1:11434",
+        ollama_url="http://127.0.0.1:11434/api",
+        ollama_timeout_seconds=1.0,
+        window_width=1280,
+        window_height=800,
+        min_scale=0.75,
+        max_scale=1.5,
+        default_scale=1.0,
+        monthly_goal=2000.0,
+        pocket_cap=150.0,
+        simulation_enabled=True,
+        log_level="INFO",
+        meta_access_token="",
+        hotmart_client_id="",
+        hotmart_client_secret="",
+        serpapi_key="",
+        meta_graph_version="v27.0",
+        coletores_publicos_habilitados=False,
+        coleta_intervalo_min=30,
+        coleta_intervalo_max=60, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.tendencias_real:[246:267]
+==escritorio.coletores.hotmart:[306:328]
+        categories = {
+            "Inglês": "educacao",
+            "Espanhol": "educacao",
+            "Emagrecimento": "saude",
+            "Finanças": "financas",
+            "Renda Extra": "financas",
+            "Afiliado/Marketing Digital": "negocios",
+            "Tráfego Pago": "negocios",
+            "Dropshipping/E-commerce": "negocios",
+            "Inteligência Artificial": "tecnologia",
+            "Automação/No-Code": "tecnologia",
+            "PLR/MRR": "negocios",
+            "Design/Canva": "tecnologia",
+            "Produtividade/Notion": "produtividade",
+            "Saúde/Estética": "saude",
+            "Relacionamento": "comportamento",
+            "Concursos/Público": "educacao",
+        }
+        return categories.get(niche, "geral")
+
+    def _map_topic_to_niche(self, term: str) -> str: (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.test_director:[23:42]
+==escritorio.testes.test_e2e_pipeline:[39:58]
+            db_path=data_dir / "teste.db",
+            log_path=data_dir / "logs" / "teste.log",
+            settings_file=Path("config/settings.json"),
+            ollama_host="http://127.0.0.1:11434",
+            ollama_url="http://127.0.0.1:11434/api",
+            ollama_timeout_seconds=1.0,
+            window_width=1280,
+            window_height=800,
+            min_scale=0.75,
+            max_scale=1.5,
+            default_scale=1.0,
+            monthly_goal=2000.0,
+            pocket_cap=150.0,
+            simulation_enabled=True,
+            log_level="INFO",
+            meta_access_token="",
+            hotmart_client_id="",
+            hotmart_client_secret="",
+            serpapi_key="", (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[329:346]
+==escritorio.ia.provedores.groq:[295:312]
+                    latencia_ms=latencia_ms,
+                    modelo=self.modelo,
+                )
+            return StatusProvedor(
+                online=False,
+                motivo=f"HTTP {response.status_code}",
+                latencia_ms=latencia_ms,
+                modelo=self.modelo,
+            )
+        except httpx.RequestError as exc:
+            latencia_ms = int((time.perf_counter() - start) * 1000)
+            return StatusProvedor(
+                online=False,
+                motivo=f"Erro de conexão: {exc}",
+                latencia_ms=latencia_ms,
+                modelo=self.modelo,
+            ) (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[28:44]
+==escritorio.testes.test_e2e_pipeline:[42:58]
+        ollama_host="http://127.0.0.1:11434",
+        ollama_url="http://127.0.0.1:11434/api",
+        ollama_timeout_seconds=1.0,
+        window_width=1280,
+        window_height=800,
+        min_scale=0.75,
+        max_scale=1.5,
+        default_scale=1.0,
+        monthly_goal=2000.0,
+        pocket_cap=150.0,
+        simulation_enabled=True,
+        log_level="INFO",
+        meta_access_token="",
+        hotmart_client_id="",
+        hotmart_client_secret="",
+        serpapi_key="", (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[63:89]
+==escritorio.ia.provedores.groq:[71:97]
+            retry_after=_parse_float(headers.get("retry-after")),
+        )
+
+    def to_dict(self) -> dict[str, str]:
+        return {k: str(v) for k, v in self.__dict__.items() if v is not None}
+
+
+def _parse_int(value: str | None) -> int | None:
+    try:
+        return int(value) if value is not None else None
+    except (ValueError, TypeError):
+        return None
+
+
+def _parse_float(value: str | None) -> float | None:
+    try:
+        return float(value) if value is not None else None
+    except (ValueError, TypeError):
+        return None
+
+
+def _parse_reset_to_datetime(reset_str: str | None) -> datetime | None:
+    if not reset_str:
+        return None
+    try:
+        # Cloudflare pode usar timestamp Unix ou duração (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[226:240]
+==escritorio.ia.provedores.groq:[216:232]
+            payload = {
+                "model": self.modelo,
+                "messages": messages,
+                "temperature": 0.25,
+                "max_tokens": max_tokens,
+                "stream": False,
+            }
+            if json_schema:
+                payload["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {"name": "resposta", "schema": json_schema, "strict": True},
+                }
+            else:
+                payload["response_format"] = {"type": "json_object"} (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[315:328]
+==escritorio.ia.provedores.groq:[281:294]
+                timeout=5.0,
+            )
+            latencia_ms = int((time.perf_counter() - start) * 1000)
+            if response.status_code == 200:
+                return StatusProvedor(
+                    online=True,
+                    motivo="OK",
+                    latencia_ms=latencia_ms,
+                    modelo=self.modelo,
+                )
+            if response.status_code in (401, 403):
+                return StatusProvedor(
+                    online=False, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[92:105]
+==escritorio.ia.provedores.groq:[97:110]
+        if reset_str.endswith("s"):
+            seconds = float(reset_str[:-1])
+        elif reset_str.endswith("m"):
+            seconds = float(reset_str[:-1]) * 60
+        elif reset_str.endswith("h"):
+            seconds = float(reset_str[:-1]) * 3600
+        else:
+            seconds = float(reset_str)
+        return datetime.now() + timedelta(seconds=seconds)
+    except (ValueError, TypeError):
+        return None
+
+ (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.ia.provedores.cloudflare:[288:302]
+==escritorio.ia.provedores.groq:[254:268]
+        custo = 1.0
+
+        return RespostaIA(
+            texto=content,
+            provedor=self.id,
+            modelo=self.modelo,
+            latencia_ms=latencia_ms,
+            tokens_entrada=tokens_in,
+            tokens_saida=tokens_out,
+            custo_unidades=custo,
+            headers_limite=headers_limite,
+        )
+
+    async def verificar(self) -> StatusProvedor: (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.analista_metricas:[63:76]
+==escritorio.agentes_reais.tendencias_real:[68:81]
+        await self._analyze_cycle()
+
+        while self._running:
+            if self.runtime.paused:
+                self._update_status("PARADO", "Pausado pelo Diretor")
+                self.runtime._wake_event.clear()
+                try:
+                    await asyncio.wait_for(self.runtime._wake_event.wait(), timeout=5.0)
+                except asyncio.TimeoutError:
+                    pass
+                continue
+
+            # Ciclo a cada 30-60 min (configurável via settings) (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.analista_metricas:[77:94]
+==escritorio.agentes_reais.tendencias_real:[82:99]
+            self._update_status("TRABALHANDO", f"Próxima análise em {int(wait_minutes)} min")
+
+            self.runtime._wake_event.clear()
+            try:
+                await asyncio.wait_for(self.runtime._wake_event.wait(), timeout=wait_minutes * 60)
+            except asyncio.TimeoutError:
+                pass
+
+            if not self.runtime.paused and self._running:
+                await self._analyze_cycle()
+
+    def stop(self) -> None:
+        self._running = False
+        self.runtime._wake_event.set()
+
+    async def shutdown(self) -> None:
+        """Fecha clientes HTTP.""" (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.conftest:[45:56]
+==escritorio.testes.test_e2e_pipeline:[59:69]
+        coletores_publicos_habilitados=False,
+        coleta_intervalo_min=30,
+        coleta_intervalo_max=60,
+        agentes_reais_habilitados=False,
+        groq_api_key="",
+        cloudflare_account_id="",
+        cloudflare_api_token="",
+        groq_modelo="llama-3.3-70b-versatile",
+        cloudflare_modelo="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        ia_modo="automatico", (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.agentes_reais.analista_metricas:[65:76]
+==escritorio.agentes_reais.minerador_real:[118:129]
+        while self._running:
+            if self.runtime.paused:
+                self._update_status("PARADO", "Pausado pelo Diretor")
+                self.runtime._wake_event.clear()
+                try:
+                    await asyncio.wait_for(self.runtime._wake_event.wait(), timeout=5.0)
+                except asyncio.TimeoutError:
+                    pass
+                continue
+
+            # Ciclo a cada 30-60 min (configurável via settings) (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.coletores.meta_ads:[91:100]
+==escritorio.coletores.tiktok_cc:[90:99]
+                collected_ad = self._create_ad(
+                    advertiser=advertiser,
+                    creative_id=creative_id,
+                    niche=niche,
+                    hook=hook[:500],
+                    cta=cta[:200],
+                    scale_signal=scale_signal,
+                    lp_url=lp_url,
+                    ad_url=ad_url, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.test_director:[47:56]
+==escritorio.testes.test_fase0:[67:76]
+            groq_api_key="",
+            cloudflare_account_id="",
+            cloudflare_api_token="",
+            groq_modelo="llama-3.3-70b-versatile",
+            cloudflare_modelo="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            ia_modo="automatico",
+            ia_ordem=["groq", "cloudflare", "claude_code", "ollama"],
+            ia_provedores_habilitados=["ollama"],
+            manual_com_rede_de_seguranca=False, (duplicate-code)
+escritorio\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==escritorio.testes.test_ui_comandos:[71:79]
+==escritorio.ui.app:[50:58]
+        "agents": [],
+        "counters": {},
+        "cash": {},
+        "health": {},
+        "state": "IA DESLIGADA",
+        "mode": "DEMONSTRAÇÃO",
+        "bot": "DESCONECTADO",
+        "internet": "LOCAL", (duplicate-code)
+
+-----------------------------------
+Your code has been rated at 9.97/10
+

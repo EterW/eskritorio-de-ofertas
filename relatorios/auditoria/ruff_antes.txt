@@ -1,0 +1,1125 @@
+escritorio\agentes_reais\__init__.py:7:46: W292 [*] No newline at end of file
+escritorio\agentes_reais\analista_metricas.py:12:37: F401 [*] `escritorio.dados.models.AdMetric` imported but unused
+escritorio\agentes_reais\analista_metricas.py:14:42: F401 [*] `escritorio.metricas.analista.diagnosticar_anuncio` imported but unused
+escritorio\agentes_reais\analista_metricas.py:39:89: E501 Line too long (96 > 88)
+escritorio\agentes_reais\analista_metricas.py:70:17: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\analista_metricas.py:78:89: E501 Line too long (93 > 88)
+escritorio\agentes_reais\analista_metricas.py:81:13: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\analista_metricas.py:82:89: E501 Line too long (98 > 88)
+escritorio\agentes_reais\analista_metricas.py:96:89: E501 Line too long (105 > 88)
+escritorio\agentes_reais\analista_metricas.py:102:89: E501 Line too long (93 > 88)
+escritorio\agentes_reais\analista_metricas.py:139:89: E501 Line too long (91 > 88)
+escritorio\agentes_reais\analista_metricas.py:153:89: E501 Line too long (108 > 88)
+escritorio\agentes_reais\analista_metricas.py:159:40: W292 [*] No newline at end of file
+escritorio\agentes_reais\minerador_real.py:18:37: F401 [*] `escritorio.dados.models.CollectedAd` imported but unused
+escritorio\agentes_reais\minerador_real.py:18:50: F401 [*] `escritorio.dados.models.NicheSignal` imported but unused
+escritorio\agentes_reais\minerador_real.py:90:89: E501 Line too long (91 > 88)
+escritorio\agentes_reais\minerador_real.py:105:89: E501 Line too long (95 > 88)
+escritorio\agentes_reais\minerador_real.py:123:17: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\minerador_real.py:133:89: E501 Line too long (92 > 88)
+escritorio\agentes_reais\minerador_real.py:136:13: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\minerador_real.py:137:89: E501 Line too long (98 > 88)
+escritorio\agentes_reais\minerador_real.py:157:89: E501 Line too long (101 > 88)
+escritorio\agentes_reais\minerador_real.py:163:89: E501 Line too long (93 > 88)
+escritorio\agentes_reais\minerador_real.py:194:89: E501 Line too long (102 > 88)
+escritorio\agentes_reais\minerador_real.py:197:89: E501 Line too long (99 > 88)
+escritorio\agentes_reais\minerador_real.py:244:89: E501 Line too long (91 > 88)
+escritorio\agentes_reais\minerador_real.py:262:10: W292 [*] No newline at end of file
+escritorio\agentes_reais\tendencias_real.py:14:50: F401 [*] `escritorio.dados.models.TrendingTopic` imported but unused
+escritorio\agentes_reais\tendencias_real.py:62:89: E501 Line too long (90 > 88)
+escritorio\agentes_reais\tendencias_real.py:75:17: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\tendencias_real.py:83:89: E501 Line too long (93 > 88)
+escritorio\agentes_reais\tendencias_real.py:86:13: SIM105 Use `contextlib.suppress(asyncio.TimeoutError)` instead of `try`-`except`-`pass`
+escritorio\agentes_reais\tendencias_real.py:87:89: E501 Line too long (98 > 88)
+escritorio\agentes_reais\tendencias_real.py:106:89: E501 Line too long (108 > 88)
+escritorio\agentes_reais\tendencias_real.py:124:89: E501 Line too long (98 > 88)
+escritorio\agentes_reais\tendencias_real.py:202:89: E501 Line too long (97 > 88)
+escritorio\agentes_reais\tendencias_real.py:204:89: E501 Line too long (96 > 88)
+escritorio\agentes_reais\tendencias_real.py:223:89: E501 Line too long (95 > 88)
+escritorio\agentes_reais\tendencias_real.py:242:9: PLC0415 `import` should be at the top-level of a file
+escritorio\agentes_reais\tendencias_real.py:272:89: E501 Line too long (99 > 88)
+escritorio\agentes_reais\tendencias_real.py:273:89: E501 Line too long (101 > 88)
+escritorio\agentes_reais\tendencias_real.py:275:89: E501 Line too long (94 > 88)
+escritorio\agentes_reais\tendencias_real.py:277:89: E501 Line too long (92 > 88)
+escritorio\agentes_reais\tendencias_real.py:278:89: E501 Line too long (119 > 88)
+escritorio\agentes_reais\tendencias_real.py:279:89: E501 Line too long (102 > 88)
+escritorio\agentes_reais\tendencias_real.py:282:89: E501 Line too long (97 > 88)
+escritorio\agentes_reais\tendencias_real.py:315:89: E501 Line too long (91 > 88)
+escritorio\agentes_reais\tendencias_real.py:329:89: E501 Line too long (108 > 88)
+escritorio\agentes_reais\tendencias_real.py:331:10: W292 [*] No newline at end of file
+escritorio\coletores\__init__.py:10:11: RUF022 [*] `__all__` is not sorted
+escritorio\coletores\__init__.py:19:2: W292 [*] No newline at end of file
+escritorio\coletores\base.py:12:26: F401 [*] `urllib.parse.urlparse` imported but unused
+escritorio\coletores\base.py:53:89: E501 Line too long (99 > 88)
+escritorio\coletores\base.py:69:89: E501 Line too long (93 > 88)
+escritorio\coletores\base.py:114:89: E501 Line too long (175 > 88)
+escritorio\coletores\base.py:116:89: E501 Line too long (129 > 88)
+escritorio\coletores\base.py:118:89: E501 Line too long (156 > 88)
+escritorio\coletores\base.py:120:89: E501 Line too long (125 > 88)
+escritorio\coletores\base.py:125:5: PLR0911 Too many return statements (7 > 6)
+escritorio\coletores\base.py:128:89: E501 Line too long (112 > 88)
+escritorio\coletores\base.py:130:89: E501 Line too long (108 > 88)
+escritorio\coletores\base.py:132:89: E501 Line too long (110 > 88)
+escritorio\coletores\base.py:134:89: E501 Line too long (92 > 88)
+escritorio\coletores\base.py:136:89: E501 Line too long (92 > 88)
+escritorio\coletores\base.py:184:9: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:185:9: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:223:89: E501 Line too long (117 > 88)
+escritorio\coletores\base.py:226:40: PLR2004 Magic value used in comparison, consider replacing `429` with a constant variable
+escritorio\coletores\base.py:228:89: E501 Line too long (126 > 88)
+escritorio\coletores\base.py:229:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:230:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:238:20: PLR2004 Magic value used in comparison, consider replacing `500` with a constant variable
+escritorio\coletores\base.py:238:46: PLR2004 Magic value used in comparison, consider replacing `600` with a constant variable
+escritorio\coletores\base.py:240:25: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:241:25: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:242:89: E501 Line too long (90 > 88)
+escritorio\coletores\base.py:264:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:265:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:303:89: E501 Line too long (96 > 88)
+escritorio\coletores\base.py:307:89: E501 Line too long (117 > 88)
+escritorio\coletores\base.py:310:40: PLR2004 Magic value used in comparison, consider replacing `429` with a constant variable
+escritorio\coletores\base.py:312:89: E501 Line too long (126 > 88)
+escritorio\coletores\base.py:313:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:314:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:322:20: PLR2004 Magic value used in comparison, consider replacing `500` with a constant variable
+escritorio\coletores\base.py:322:46: PLR2004 Magic value used in comparison, consider replacing `600` with a constant variable
+escritorio\coletores\base.py:324:25: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:325:25: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:326:89: E501 Line too long (90 > 88)
+escritorio\coletores\base.py:348:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:349:21: PLC0415 `import` should be at the top-level of a file
+escritorio\coletores\base.py:363:9: PLR0913 Too many arguments in function definition (11 > 5)
+escritorio\coletores\base.py:388:28: PLR2004 Magic value used in comparison, consider replacing `20000` with a constant variable
+escritorio\coletores\base.py:406:9: PLR0913 Too many arguments in function definition (10 > 5)
+escritorio\coletores\base.py:456:22: W292 [*] No newline at end of file
+escritorio\coletores\google_trends.py:12:22: F401 [*] `datetime.datetime` imported but unused
+escritorio\coletores\google_trends.py:12:32: F401 [*] `datetime.timezone` imported but unused
+escritorio\coletores\google_trends.py:13:20: F401 [*] `typing.Any` imported but unused
+escritorio\coletores\google_trends.py:16:37: F401 [*] `escritorio.dados.models.TrendingTopic` imported but unused
+escritorio\coletores\google_trends.py:36:89: E501 Line too long (94 > 88)
+escritorio\coletores\google_trends.py:49:89: E501 Line too long (94 > 88)
+escritorio\coletores\google_trends.py:103:89: E501 Line too long (106 > 88)
+escritorio\coletores\google_trends.py:141:89: E501 Line too long (97 > 88)
+escritorio\coletores\google_trends.py:147:26: W292 [*] No newline at end of file
+escritorio\coletores\hotmart.py:15:20: F401 [*] `typing.Any` imported but unused
+escritorio\coletores\hotmart.py:18:37: F401 [*] `escritorio.dados.models.CollectedAd` imported but unused
+escritorio\coletores\hotmart.py:18:50: F401 [*] `escritorio.dados.models.NicheSignal` imported but unused
+escritorio\coletores\hotmart.py:28:1: W293 Blank line contains whitespace
+escritorio\coletores\hotmart.py:83:89: E501 Line too long (98 > 88)
+escritorio\coletores\hotmart.py:92:89: E501 Line too long (94 > 88)
+escritorio\coletores\hotmart.py:103:89: E501 Line too long (92 > 88)
+escritorio\coletores\hotmart.py:135:89: E501 Line too long (96 > 88)
+escritorio\coletores\hotmart.py:143:89: E501 Line too long (100 > 88)
+escritorio\coletores\hotmart.py:150:89: E501 Line too long (94 > 88)
+escritorio\coletores\hotmart.py:179:89: E501 Line too long (90 > 88)
+escritorio\coletores\hotmart.py:196:89: E501 Line too long (90 > 88)
+escritorio\coletores\hotmart.py:203:13: F841 Local variable `date_str` is assigned to but never used
+escritorio\coletores\hotmart.py:228:89: E501 Line too long (96 > 88)
+escritorio\coletores\hotmart.py:233:89: E501 Line too long (97 > 88)
+escritorio\coletores\hotmart.py:234:89: E501 Line too long (107 > 88)
+escritorio\coletores\hotmart.py:235:89: E501 Line too long (115 > 88)
+escritorio\coletores\hotmart.py:236:89: E501 Line too long (102 > 88)
+escritorio\coletores\hotmart.py:237:89: E501 Line too long (106 > 88)
+escritorio\coletores\hotmart.py:238:89: E501 Line too long (97 > 88)
+escritorio\coletores\hotmart.py:243:89: E501 Line too long (89 > 88)
+escritorio\coletores\hotmart.py:263:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\coletores\hotmart.py:264:89: E501 Line too long (110 > 88)
+escritorio\coletores\hotmart.py:271:89: E501 Line too long (107 > 88)
+escritorio\coletores\hotmart.py:284:89: E501 Line too long (112 > 88)
+escritorio\coletores\hotmart.py:286:89: E501 Line too long (116 > 88)
+escritorio\coletores\hotmart.py:287:89: E501 Line too long (122 > 88)
+escritorio\coletores\hotmart.py:288:89: E501 Line too long (129 > 88)
+escritorio\coletores\hotmart.py:289:89: E501 Line too long (150 > 88)
+escritorio\coletores\hotmart.py:290:89: E501 Line too long (126 > 88)
+escritorio\coletores\hotmart.py:291:89: E501 Line too long (144 > 88)
+escritorio\coletores\hotmart.py:292:89: E501 Line too long (148 > 88)
+escritorio\coletores\hotmart.py:293:89: E501 Line too long (107 > 88)
+escritorio\coletores\hotmart.py:294:89: E501 Line too long (130 > 88)
+escritorio\coletores\hotmart.py:295:89: E501 Line too long (130 > 88)
+escritorio\coletores\hotmart.py:296:89: E501 Line too long (148 > 88)
+escritorio\coletores\hotmart.py:297:89: E501 Line too long (143 > 88)
+escritorio\coletores\hotmart.py:298:89: E501 Line too long (122 > 88)
+escritorio\coletores\hotmart.py:299:89: E501 Line too long (125 > 88)
+escritorio\coletores\hotmart.py:329:89: E501 Line too long (100 > 88)
+escritorio\coletores\hotmart.py:350:89: E501 Line too long (95 > 88)
+escritorio\coletores\hotmart.py:352:29: F841 [*] Local variable `exc` is assigned to but never used
+escritorio\coletores\hotmart.py:358:1: E402 Module level import not at top of file
+escritorio\coletores\hotmart.py:358:19: F401 [*] `.base.estimate_ticket_from_text` imported but unused
+escritorio\coletores\hotmart.py:358:46: F401 [*] `.base.detect_format` imported but unused
+escritorio\coletores\hotmart.py:358:59: W292 [*] No newline at end of file
+escritorio\coletores\meta_ads.py:16:20: F401 [*] `typing.Any` imported but unused
+escritorio\coletores\meta_ads.py:19:37: F401 [*] `escritorio.dados.models.CollectedAd` imported but unused
+escritorio\coletores\meta_ads.py:19:50: F401 [*] `escritorio.dados.models.NicheSignal` imported but unused
+escritorio\coletores\meta_ads.py:54:89: E501 Line too long (94 > 88)
+escritorio\coletores\meta_ads.py:81:89: E501 Line too long (89 > 88)
+escritorio\coletores\meta_ads.py:85:89: E501 Line too long (103 > 88)
+escritorio\coletores\meta_ads.py:106:33: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\coletores\meta_ads.py:108:89: E501 Line too long (97 > 88)
+escritorio\coletores\meta_ads.py:123:89: E501 Line too long (107 > 88)
+escritorio\coletores\meta_ads.py:125:89: E501 Line too long (90 > 88)
+escritorio\coletores\meta_ads.py:132:89: E501 Line too long (89 > 88)
+escritorio\coletores\meta_ads.py:141:89: E501 Line too long (94 > 88)
+escritorio\coletores\meta_ads.py:143:89: E501 Line too long (107 > 88)
+escritorio\coletores\meta_ads.py:144:89: E501 Line too long (111 > 88)
+escritorio\coletores\meta_ads.py:145:89: E501 Line too long (112 > 88)
+escritorio\coletores\meta_ads.py:146:89: E501 Line too long (134 > 88)
+escritorio\coletores\meta_ads.py:147:89: E501 Line too long (126 > 88)
+escritorio\coletores\meta_ads.py:148:89: E501 Line too long (130 > 88)
+escritorio\coletores\meta_ads.py:149:89: E501 Line too long (134 > 88)
+escritorio\coletores\meta_ads.py:150:89: E501 Line too long (118 > 88)
+escritorio\coletores\meta_ads.py:151:89: E501 Line too long (109 > 88)
+escritorio\coletores\meta_ads.py:152:89: E501 Line too long (100 > 88)
+escritorio\coletores\meta_ads.py:153:89: E501 Line too long (129 > 88)
+escritorio\coletores\meta_ads.py:154:89: E501 Line too long (121 > 88)
+escritorio\coletores\meta_ads.py:155:89: E501 Line too long (110 > 88)
+escritorio\coletores\meta_ads.py:156:89: E501 Line too long (105 > 88)
+escritorio\coletores\meta_ads.py:185:89: E501 Line too long (89 > 88)
+escritorio\coletores\meta_ads.py:193:1: E402 Module level import not at top of file
+escritorio\coletores\meta_ads.py:193:59: W292 [*] No newline at end of file
+escritorio\coletores\tiktok_cc.py:12:8: F401 [*] `random` imported but unused
+escritorio\coletores\tiktok_cc.py:13:22: F401 [*] `datetime.datetime` imported but unused
+escritorio\coletores\tiktok_cc.py:13:32: F401 [*] `datetime.timezone` imported but unused
+escritorio\coletores\tiktok_cc.py:14:20: F401 [*] `typing.Any` imported but unused
+escritorio\coletores\tiktok_cc.py:17:37: F401 [*] `escritorio.dados.models.CollectedAd` imported but unused
+escritorio\coletores\tiktok_cc.py:17:50: F401 [*] `escritorio.dados.models.NicheSignal` imported but unused
+escritorio\coletores\tiktok_cc.py:17:63: F401 [*] `escritorio.dados.models.TrendingTopic` imported but unused
+escritorio\coletores\tiktok_cc.py:68:89: E501 Line too long (94 > 88)
+escritorio\coletores\tiktok_cc.py:82:89: E501 Line too long (124 > 88)
+escritorio\coletores\tiktok_cc.py:88:89: E501 Line too long (89 > 88)
+escritorio\coletores\tiktok_cc.py:89:89: E501 Line too long (118 > 88)
+escritorio\coletores\tiktok_cc.py:105:17: B007 Loop control variable `audio_id` not used within loop body
+escritorio\coletores\tiktok_cc.py:106:34: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\coletores\tiktok_cc.py:108:89: E501 Line too long (110 > 88)
+escritorio\coletores\tiktok_cc.py:109:89: E501 Line too long (100 > 88)
+escritorio\coletores\tiktok_cc.py:117:89: E501 Line too long (119 > 88)
+escritorio\coletores\tiktok_cc.py:141:89: E501 Line too long (90 > 88)
+escritorio\coletores\tiktok_cc.py:149:89: E501 Line too long (124 > 88)
+escritorio\coletores\tiktok_cc.py:155:89: E501 Line too long (97 > 88)
+escritorio\coletores\tiktok_cc.py:157:89: E501 Line too long (108 > 88)
+escritorio\coletores\tiktok_cc.py:158:89: E501 Line too long (129 > 88)
+escritorio\coletores\tiktok_cc.py:159:89: E501 Line too long (124 > 88)
+escritorio\coletores\tiktok_cc.py:160:89: E501 Line too long (144 > 88)
+escritorio\coletores\tiktok_cc.py:161:89: E501 Line too long (115 > 88)
+escritorio\coletores\tiktok_cc.py:162:89: E501 Line too long (130 > 88)
+escritorio\coletores\tiktok_cc.py:163:89: E501 Line too long (145 > 88)
+escritorio\coletores\tiktok_cc.py:164:89: E501 Line too long (107 > 88)
+escritorio\coletores\tiktok_cc.py:165:89: E501 Line too long (89 > 88)
+escritorio\coletores\tiktok_cc.py:166:89: E501 Line too long (117 > 88)
+escritorio\coletores\tiktok_cc.py:167:89: E501 Line too long (129 > 88)
+escritorio\coletores\tiktok_cc.py:168:89: E501 Line too long (131 > 88)
+escritorio\coletores\tiktok_cc.py:169:89: E501 Line too long (116 > 88)
+escritorio\coletores\tiktok_cc.py:170:89: E501 Line too long (105 > 88)
+escritorio\coletores\tiktok_cc.py:199:89: E501 Line too long (106 > 88)
+escritorio\coletores\tiktok_cc.py:204:1: E402 Module level import not at top of file
+escritorio\coletores\tiktok_cc.py:204:46: F401 [*] `.base.detect_format` imported but unused
+escritorio\coletores\tiktok_cc.py:204:59: W292 [*] No newline at end of file
+escritorio\config\settings.py:104:57: UP037 [*] Remove quotes from type annotation
+escritorio\config\settings.py:134:89: E501 Line too long (102 > 88)
+escritorio\config\settings.py:157:89: E501 Line too long (98 > 88)
+escritorio\config\settings.py:158:89: E501 Line too long (98 > 88)
+escritorio\config\settings.py:159:89: E501 Line too long (110 > 88)
+escritorio\config\settings.py:162:89: E501 Line too long (98 > 88)
+escritorio\config\settings.py:168:89: E501 Line too long (110 > 88)
+escritorio\config\settings.py:169:89: E501 Line too long (107 > 88)
+escritorio\config\settings.py:171:89: E501 Line too long (108 > 88)
+escritorio\config\settings.py:173:89: E501 Line too long (96 > 88)
+escritorio\config\settings.py:174:89: E501 Line too long (93 > 88)
+escritorio\config\settings.py:175:89: E501 Line too long (94 > 88)
+escritorio\config\settings.py:177:89: E501 Line too long (175 > 88)
+escritorio\config\settings.py:178:89: E501 Line too long (177 > 88)
+escritorio\config\settings.py:179:89: E501 Line too long (180 > 88)
+escritorio\config\settings.py:211:89: E501 Line too long (124 > 88)
+escritorio\config\settings.py:220:89: E501 Line too long (96 > 88)
+escritorio\config\settings.py:233:28: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+escritorio\config\settings.py:281:12: PLW0603 Using the global statement to update `_cached_settings` is discouraged
+escritorio\config\settings.py:284:28: W292 [*] No newline at end of file
+escritorio\crm\__init__.py:6:36: W292 [*] No newline at end of file
+escritorio\crm\comandos.py:5:20: F401 [*] `typing.Any` imported but unused
+escritorio\crm\comandos.py:8:43: F401 [*] `escritorio.dados.models.Interacao` imported but unused
+escritorio\crm\comandos.py:29:89: E501 Line too long (124 > 88)
+escritorio\crm\comandos.py:48:89: E501 Line too long (118 > 88)
+escritorio\crm\comandos.py:51:5: PLC0415 `import` should be at the top-level of a file
+escritorio\crm\comandos.py:62:41: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\crm\comandos.py:63:42: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\crm\comandos.py:65:22: PLR2004 Magic value used in comparison, consider replacing `4` with a constant variable
+escritorio\crm\comandos.py:66:9: SIM105 Use `contextlib.suppress(ValueError)` instead of `try`-`except`-`pass`
+escritorio\crm\comandos.py:86:20: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\crm\comandos.py:87:89: E501 Line too long (125 > 88)
+escritorio\crm\comandos.py:95:89: E501 Line too long (106 > 88)
+escritorio\crm\comandos.py:132:89: E501 Line too long (122 > 88)
+escritorio\crm\comandos.py:152:28: W292 [*] No newline at end of file
+escritorio\dados\database.py:13:5: F401 [*] `.models.AdMetric` imported but unused
+escritorio\dados\database.py:14:5: F401 [*] `.models.AgentLog` imported but unused
+escritorio\dados\database.py:16:5: F401 [*] `.models.AppStateRecord` imported but unused
+escritorio\dados\database.py:17:5: F401 [*] `.models.ChatMessage` imported but unused
+escritorio\dados\database.py:18:5: F401 [*] `.models.ChamadaIA` imported but unused
+escritorio\dados\database.py:19:5: F401 [*] `.models.CollectedAd` imported but unused
+escritorio\dados\database.py:21:5: F401 [*] `.models.HardwareProfile` imported but unused
+escritorio\dados\database.py:22:5: F401 [*] `.models.Interacao` imported but unused
+escritorio\dados\database.py:23:5: F401 [*] `.models.Lead` imported but unused
+escritorio\dados\database.py:24:5: F401 [*] `.models.NicheSignal` imported but unused
+escritorio\dados\database.py:25:5: F401 [*] `.models.Offer` imported but unused
+escritorio\dados\database.py:26:5: F401 [*] `.models.SaldoProvedor` imported but unused
+escritorio\dados\database.py:27:5: F401 [*] `.models.TaskRecord` imported but unused
+escritorio\dados\database.py:28:5: F401 [*] `.models.TestRun` imported but unused
+escritorio\dados\database.py:29:5: F401 [*] `.models.TrendingTopic` imported but unused
+escritorio\dados\models.py:36:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:46:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:60:13: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:62:18: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:80:24: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:82:18: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:95:17: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:96:14: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:97:21: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:98:21: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:99:21: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:105:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:137:89: E501 Line too long (99 > 88)
+escritorio\dados\models.py:138:89: E501 Line too long (93 > 88)
+escritorio\dados\models.py:145:89: E501 Line too long (110 > 88)
+escritorio\dados\models.py:170:89: E501 Line too long (101 > 88)
+escritorio\dados\models.py:183:89: E501 Line too long (93 > 88)
+escritorio\dados\models.py:192:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:213:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:219:89: E501 Line too long (123 > 88)
+escritorio\dados\models.py:221:23: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:230:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:241:89: E501 Line too long (89 > 88)
+escritorio\dados\models.py:242:89: E501 Line too long (89 > 88)
+escritorio\dados\models.py:247:20: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\models.py:256:9: UP045 [*] Use `X | None` for type annotations
+escritorio\dados\repository.py:11:1: UP035 [*] Import from `collections.abc` instead: `Iterable`
+escritorio\dados\repository.py:11:35: F401 [*] `typing.Optional` imported but unused
+escritorio\dados\repository.py:207:89: E501 Line too long (115 > 88)
+escritorio\dados\repository.py:244:89: E501 Line too long (92 > 88)
+escritorio\dados\repository.py:281:24: E712 Avoid equality comparisons to `False`; use `not CollectedAd.processed:` for false checks
+escritorio\dados\repository.py:320:89: E501 Line too long (94 > 88)
+escritorio\dados\repository.py:325:89: E501 Line too long (89 > 88)
+escritorio\dados\repository.py:348:89: E501 Line too long (106 > 88)
+escritorio\dados\repository.py:350:89: E501 Line too long (135 > 88)
+escritorio\dados\repository.py:352:45: E712 Avoid equality comparisons to `True`; use `TrendingTopic.commercial_intent:` for truth checks
+escritorio\dados\repository.py:362:89: E501 Line too long (105 > 88)
+escritorio\dados\repository.py:370:1: W293 Blank line contains whitespace
+escritorio\dados\repository.py:379:89: E501 Line too long (113 > 88)
+escritorio\dados\repository.py:408:9: PLC0415 `import` should be at the top-level of a file
+escritorio\dados\repository.py:444:89: E501 Line too long (100 > 88)
+escritorio\dados\repository.py:446:9: PLC0415 `import` should be at the top-level of a file
+escritorio\dados\repository.py:459:19: RUF012 Mutable class attributes should be annotated with `typing.ClassVar`
+escritorio\dados\repository.py:459:89: E501 Line too long (103 > 88)
+escritorio\dados\repository.py:498:89: E501 Line too long (98 > 88)
+escritorio\dados\repository.py:519:89: E501 Line too long (96 > 88)
+escritorio\dados\repository.py:532:89: E501 Line too long (122 > 88)
+escritorio\ia\client.py:7:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+escritorio\ia\client.py:36:89: E501 Line too long (90 > 88)
+escritorio\ia\client.py:42:89: E501 Line too long (96 > 88)
+escritorio\ia\client.py:76:89: E501 Line too long (90 > 88)
+escritorio\ia\client.py:85:89: E501 Line too long (106 > 88)
+escritorio\ia\client.py:100:89: E501 Line too long (98 > 88)
+escritorio\ia\client.py:101:32: RUF005 Consider iterable unpacking instead of concatenation
+escritorio\ia\client.py:105:89: E501 Line too long (92 > 88)
+escritorio\ia\client.py:106:89: E501 Line too long (102 > 88)
+escritorio\ia\client.py:110:89: E501 Line too long (92 > 88)
+escritorio\ia\director.py:11:21: F401 [*] `.client.OllamaClient` imported but unused
+escritorio\ia\director.py:67:9: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\director.py:159:89: E501 Line too long (96 > 88)
+escritorio\ia\director.py:179:89: E501 Line too long (94 > 88)
+escritorio\ia\director.py:186:9: SIM105 Use `contextlib.suppress(ImportError)` instead of `try`-`except`-`pass`
+escritorio\ia\director.py:187:13: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\director.py:187:59: F401 `..agentes_reais.analista_metricas.AnalistaMetricasReal` imported but unused; consider using `importlib.util.find_spec` to test for availability
+escritorio\ia\director.py:220:89: E501 Line too long (90 > 88)
+escritorio\ia\director.py:246:89: E501 Line too long (92 > 88)
+escritorio\ia\director.py:256:89: E501 Line too long (90 > 88)
+escritorio\ia\director.py:269:54: F821 Undefined name `Any`
+escritorio\ia\director.py:274:80: F821 Undefined name `Any`
+escritorio\ia\director.py:279:58: F821 Undefined name `Any`
+escritorio\ia\director.py:303:77: W292 [*] No newline at end of file
+escritorio\ia\hardware.py:10:1: UP035 [*] Import from `collections.abc` instead: `Iterable`
+escritorio\ia\hardware.py:36:89: E501 Line too long (105 > 88)
+escritorio\ia\hardware.py:52:19: PLR2004 Magic value used in comparison, consider replacing `8.0` with a constant variable
+escritorio\ia\hardware.py:54:21: PLR2004 Magic value used in comparison, consider replacing `4.0` with a constant variable
+escritorio\ia\hardware.py:54:38: PLR2004 Magic value used in comparison, consider replacing `8.0` with a constant variable
+escritorio\ia\hardware.py:56:20: PLR2004 Magic value used in comparison, consider replacing `6.0` with a constant variable
+escritorio\ia\hardware.py:58:20: PLR2004 Magic value used in comparison, consider replacing `4.0` with a constant variable
+escritorio\ia\hardware.py:67:1: W293 [*] Blank line contains whitespace
+escritorio\ia\hardware.py:106:13: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\hardware.py:148:89: E501 Line too long (101 > 88)
+escritorio\ia\hardware.py:155:89: E501 Line too long (93 > 88)
+escritorio\ia\hardware.py:158:38: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\ia\hardware.py:160:67: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\ia\hardware.py:160:89: E501 Line too long (97 > 88)
+escritorio\ia\prompts.py:9:89: E501 Line too long (130 > 88)
+escritorio\ia\prompts.py:13:89: E501 Line too long (114 > 88)
+escritorio\ia\prompts.py:17:89: E501 Line too long (111 > 88)
+escritorio\ia\prompts.py:18:89: E501 Line too long (130 > 88)
+escritorio\ia\prompts.py:19:89: E501 Line too long (103 > 88)
+escritorio\ia\prompts.py:21:89: E501 Line too long (183 > 88)
+escritorio\ia\provedores\__init__.py:29:11: RUF022 `__all__` is not sorted
+escritorio\ia\provedores\__init__.py:61:2: W292 [*] No newline at end of file
+escritorio\ia\provedores\base.py:83:34: W292 [*] No newline at end of file
+escritorio\ia\provedores\carteira.py:7:89: E501 Line too long (100 > 88)
+escritorio\ia\provedores\carteira.py:8:89: E501 Line too long (97 > 88)
+escritorio\ia\provedores\carteira.py:18:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\carteira.py:22:89: E501 Line too long (100 > 88)
+escritorio\ia\provedores\carteira.py:25:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\carteira.py:32:89: E501 Line too long (92 > 88)
+escritorio\ia\provedores\carteira.py:33:89: E501 Line too long (99 > 88)
+escritorio\ia\provedores\carteira.py:37:89: E501 Line too long (119 > 88)
+escritorio\ia\provedores\carteira.py:43:8: F401 [*] `json` imported but unused
+escritorio\ia\provedores\carteira.py:67:89: E501 Line too long (113 > 88)
+escritorio\ia\provedores\carteira.py:134:89: E501 Line too long (97 > 88)
+escritorio\ia\provedores\carteira.py:135:89: E501 Line too long (97 > 88)
+escritorio\ia\provedores\carteira.py:143:89: E501 Line too long (92 > 88)
+escritorio\ia\provedores\carteira.py:151:34: PLR2004 Magic value used in comparison, consider replacing `12` with a constant variable
+escritorio\ia\provedores\carteira.py:157:9: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+escritorio\ia\provedores\carteira.py:178:89: E501 Line too long (95 > 88)
+escritorio\ia\provedores\carteira.py:187:89: E501 Line too long (117 > 88)
+escritorio\ia\provedores\carteira.py:208:13: F841 Local variable `config` is assigned to but never used
+escritorio\ia\provedores\carteira.py:240:9: PLR0911 Too many return statements (7 > 6)
+escritorio\ia\provedores\carteira.py:300:59: E712 Avoid equality comparisons to `True`; use `ChamadaIA.sucesso:` for truth checks
+escritorio\ia\provedores\carteira.py:311:15: PLR0913 Too many arguments in function definition (6 > 5)
+escritorio\ia\provedores\carteira.py:335:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\carteira.py:338:89: E501 Line too long (141 > 88)
+escritorio\ia\provedores\carteira.py:366:80: F821 Undefined name `RespostaInvalida`
+escritorio\ia\provedores\carteira.py:366:89: E501 Line too long (104 > 88)
+escritorio\ia\provedores\carteira.py:399:89: E501 Line too long (103 > 88)
+escritorio\ia\provedores\carteira.py:406:89: E501 Line too long (94 > 88)
+escritorio\ia\provedores\carteira.py:408:89: E501 Line too long (91 > 88)
+escritorio\ia\provedores\carteira.py:410:9: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\provedores\carteira.py:420:89: E501 Line too long (102 > 88)
+escritorio\ia\provedores\carteira.py:425:89: E501 Line too long (90 > 88)
+escritorio\ia\provedores\carteira.py:428:89: E501 Line too long (98 > 88)
+escritorio\ia\provedores\carteira.py:430:15: PLR0913 Too many arguments in function definition (9 > 5)
+escritorio\ia\provedores\carteira.py:475:89: E501 Line too long (95 > 88)
+escritorio\ia\provedores\carteira.py:476:31: PLR2004 Magic value used in comparison, consider replacing `80` with a constant variable
+escritorio\ia\provedores\carteira.py:501:13: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+escritorio\ia\provedores\carteira.py:560:89: E501 Line too long (98 > 88)
+escritorio\ia\provedores\carteira.py:610:89: E501 Line too long (115 > 88)
+escritorio\ia\provedores\carteira.py:612:10: W292 [*] No newline at end of file
+escritorio\ia\provedores\claude_code.py:3:89: E501 Line too long (94 > 88)
+escritorio\ia\provedores\claude_code.py:20:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\claude_code.py:28:8: F401 [*] `os` imported but unused
+escritorio\ia\provedores\claude_code.py:36:5: F401 [*] `.base.CreditoEsgotado` imported but unused
+escritorio\ia\provedores\claude_code.py:62:89: E501 Line too long (98 > 88)
+escritorio\ia\provedores\claude_code.py:63:89: E501 Line too long (95 > 88)
+escritorio\ia\provedores\claude_code.py:83:9: PLR0913 Too many arguments in function definition (7 > 5)
+escritorio\ia\provedores\claude_code.py:116:89: E501 Line too long (135 > 88)
+escritorio\ia\provedores\claude_code.py:141:89: E501 Line too long (103 > 88)
+escritorio\ia\provedores\claude_code.py:167:21: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\ia\provedores\claude_code.py:170:17: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\ia\provedores\claude_code.py:172:17: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\ia\provedores\claude_code.py:174:17: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\ia\provedores\claude_code.py:181:89: E501 Line too long (91 > 88)
+escritorio\ia\provedores\claude_code.py:184:89: E501 Line too long (106 > 88)
+escritorio\ia\provedores\claude_code.py:185:89: E501 Line too long (92 > 88)
+escritorio\ia\provedores\claude_code.py:186:89: E501 Line too long (94 > 88)
+escritorio\ia\provedores\claude_code.py:187:89: E501 Line too long (110 > 88)
+escritorio\ia\provedores\claude_code.py:192:13: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\ia\provedores\claude_code.py:198:89: E501 Line too long (119 > 88)
+escritorio\ia\provedores\claude_code.py:204:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\claude_code.py:293:22: W292 [*] No newline at end of file
+escritorio\ia\provedores\cloudflare.py:46:89: E501 Line too long (98 > 88)
+escritorio\ia\provedores\cloudflare.py:58:55: UP037 [*] Remove quotes from type annotation
+escritorio\ia\provedores\cloudflare.py:90:54: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable
+escritorio\ia\provedores\cloudflare.py:111:9: PLR0913 Too many arguments in function definition (6 > 5)
+escritorio\ia\provedores\cloudflare.py:160:89: E501 Line too long (104 > 88)
+escritorio\ia\provedores\cloudflare.py:175:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\cloudflare.py:180:36: PLR2004 Magic value used in comparison, consider replacing `401` with a constant variable
+escritorio\ia\provedores\cloudflare.py:182:36: PLR2004 Magic value used in comparison, consider replacing `403` with a constant variable
+escritorio\ia\provedores\cloudflare.py:183:89: E501 Line too long (104 > 88)
+escritorio\ia\provedores\cloudflare.py:185:36: PLR2004 Magic value used in comparison, consider replacing `429` with a constant variable
+escritorio\ia\provedores\cloudflare.py:188:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\cloudflare.py:190:17: F541 [*] f-string without any placeholders
+escritorio\ia\provedores\cloudflare.py:194:36: PLR2004 Magic value used in comparison, consider replacing `400` with a constant variable
+escritorio\ia\provedores\cloudflare.py:199:89: E501 Line too long (114 > 88)
+escritorio\ia\provedores\cloudflare.py:203:89: E501 Line too long (104 > 88)
+escritorio\ia\provedores\cloudflare.py:224:20: RUF005 Consider iterable unpacking instead of concatenation
+escritorio\ia\provedores\cloudflare.py:237:89: E501 Line too long (95 > 88)
+escritorio\ia\provedores\cloudflare.py:251:89: E501 Line too long (117 > 88)
+escritorio\ia\provedores\cloudflare.py:319:40: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+escritorio\ia\provedores\cloudflare.py:346:14: W292 [*] No newline at end of file
+escritorio\ia\provedores\groq.py:64:55: UP037 [*] Remove quotes from type annotation
+escritorio\ia\provedores\groq.py:176:36: PLR2004 Magic value used in comparison, consider replacing `401` with a constant variable
+escritorio\ia\provedores\groq.py:178:36: PLR2004 Magic value used in comparison, consider replacing `403` with a constant variable
+escritorio\ia\provedores\groq.py:181:36: PLR2004 Magic value used in comparison, consider replacing `429` with a constant variable
+escritorio\ia\provedores\groq.py:184:89: E501 Line too long (89 > 88)
+escritorio\ia\provedores\groq.py:186:89: E501 Line too long (97 > 88)
+escritorio\ia\provedores\groq.py:190:36: PLR2004 Magic value used in comparison, consider replacing `400` with a constant variable
+escritorio\ia\provedores\groq.py:195:89: E501 Line too long (115 > 88)
+escritorio\ia\provedores\groq.py:199:89: E501 Line too long (98 > 88)
+escritorio\ia\provedores\groq.py:215:20: RUF005 Consider iterable unpacking instead of concatenation
+escritorio\ia\provedores\groq.py:228:89: E501 Line too long (91 > 88)
+escritorio\ia\provedores\groq.py:285:40: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+escritorio\ia\provedores\groq.py:312:14: W292 [*] No newline at end of file
+escritorio\ia\provedores\ollama.py:12:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+escritorio\ia\provedores\ollama.py:12:25: F401 [*] `typing.Sequence` imported but unused
+escritorio\ia\provedores\ollama.py:17:5: F401 [*] `.base.LimiteAtingido` imported but unused
+escritorio\ia\provedores\ollama.py:21:5: F401 [*] `.base.RespostaInvalida` imported but unused
+escritorio\ia\provedores\ollama.py:62:89: E501 Line too long (94 > 88)
+escritorio\ia\provedores\ollama.py:78:89: E501 Line too long (94 > 88)
+escritorio\ia\provedores\ollama.py:95:89: E501 Line too long (91 > 88)
+escritorio\ia\provedores\ollama.py:96:9: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\provedores\ollama.py:119:9: SIM102 Use a single `if` statement instead of nested `if` statements
+escritorio\ia\provedores\ollama.py:168:22: W292 [*] No newline at end of file
+escritorio\ia\provedores\privacidade.py:11:20: F401 [*] `typing.Any` imported but unused
+escritorio\ia\provedores\privacidade.py:62:13: PLC0415 `import` should be at the top-level of a file
+escritorio\ia\provedores\privacidade.py:95:6: W292 [*] No newline at end of file
+escritorio\ia\provedores\roteador.py:38:15: PLR0913 Too many arguments in function definition (6 > 5)
+escritorio\ia\provedores\roteador.py:94:41: W292 [*] No newline at end of file
+escritorio\metricas\__init__.py:7:11: RUF022 [*] `__all__` is not sorted
+escritorio\metricas\__init__.py:13:2: W292 [*] No newline at end of file
+escritorio\metricas\analista.py:6:20: F401 [*] `typing.Any` imported but unused
+escritorio\metricas\analista.py:41:89: E501 Line too long (91 > 88)
+escritorio\metricas\analista.py:64:89: E501 Line too long (109 > 88)
+escritorio\metricas\analista.py:74:5: F841 Local variable `compras` is assigned to but never used
+escritorio\metricas\analista.py:91:89: E501 Line too long (146 > 88)
+escritorio\metricas\analista.py:100:89: E501 Line too long (96 > 88)
+escritorio\metricas\analista.py:132:89: E501 Line too long (131 > 88)
+escritorio\metricas\analista.py:150:89: E501 Line too long (144 > 88)
+escritorio\metricas\analista.py:154:89: E501 Line too long (137 > 88)
+escritorio\metricas\analista.py:168:89: E501 Line too long (206 > 88)
+escritorio\metricas\analista.py:189:5: PLR0912 Too many branches (14 > 12)
+escritorio\metricas\analista.py:213:89: E501 Line too long (98 > 88)
+escritorio\metricas\analista.py:220:89: E501 Line too long (104 > 88)
+escritorio\metricas\analista.py:239:88: E501 Line too long (98 > 88)
+escritorio\metricas\analista.py:242:48: B905 `zip()` without an explicit `strict=` parameter
+escritorio\metricas\analista.py:242:89: E501 Line too long (91 > 88)
+escritorio\metricas\analista.py:250:17: B007 Loop control variable `m` not used within loop body
+escritorio\metricas\analista.py:255:22: PLR2004 Magic value used in comparison, consider replacing `1500` with a constant variable
+escritorio\metricas\analista.py:257:18: W292 [*] No newline at end of file
+escritorio\metricas\importador.py:10:21: F401 [*] `decimal.Decimal` imported but unused
+escritorio\metricas\importador.py:10:30: F401 [*] `decimal.InvalidOperation` imported but unused
+escritorio\metricas\importador.py:25:89: E501 Line too long (93 > 88)
+escritorio\metricas\importador.py:26:89: E501 Line too long (109 > 88)
+escritorio\metricas\importador.py:28:89: E501 Line too long (121 > 88)
+escritorio\metricas\importador.py:29:89: E501 Line too long (100 > 88)
+escritorio\metricas\importador.py:68:89: E501 Line too long (99 > 88)
+escritorio\metricas\importador.py:104:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\metricas\importador.py:104:50: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\metricas\importador.py:113:30: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\metricas\importador.py:113:50: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\metricas\importador.py:158:21: UP015 [*] Unnecessary mode argument
+escritorio\metricas\importador.py:171:13: SIM118 [*] Use `key in dict` instead of `key in dict.keys()`
+escritorio\metricas\importador.py:247:9: SIM118 [*] Use `key in dict` instead of `key in dict.keys()`
+escritorio\metricas\importador.py:254:9: B007 Loop control variable `row_num` not used within loop body
+escritorio\metricas\importador.py:296:19: W292 [*] No newline at end of file
+escritorio\orquestrador\agents.py:83:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\agents.py:91:89: E501 Line too long (103 > 88)
+escritorio\orquestrador\agents.py:103:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\creative.py:19:1: UP035 [*] Import from `collections.abc` instead: `Iterable`, `Sequence`
+escritorio\orquestrador\creative.py:19:25: F401 [*] `typing.Iterable` imported but unused
+escritorio\orquestrador\creative.py:149:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\creative.py:155:89: E501 Line too long (105 > 88)
+escritorio\orquestrador\creative.py:156:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\creative.py:160:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\creative.py:161:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\creative.py:162:13: F541 [*] f-string without any placeholders
+escritorio\orquestrador\creative.py:162:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\creative.py:182:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\creative.py:183:89: E501 Line too long (105 > 88)
+escritorio\orquestrador\creative.py:186:89: E501 Line too long (101 > 88)
+escritorio\orquestrador\creative.py:188:89: E501 Line too long (98 > 88)
+escritorio\orquestrador\creative.py:201:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\creative.py:221:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\creative.py:228:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\creative.py:235:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\creative.py:247:25: PLR2004 Magic value used in comparison, consider replacing `0.75` with a constant variable
+escritorio\orquestrador\creative.py:249:89: E501 Line too long (104 > 88)
+escritorio\orquestrador\messenger.py:22:36: F401 [*] `dataclasses.field` imported but unused
+escritorio\orquestrador\messenger.py:26:1: UP035 [*] Import from `collections.abc` instead: `Iterable`
+escritorio\orquestrador\messenger.py:26:25: F401 [*] `typing.Iterable` imported but unused
+escritorio\orquestrador\messenger.py:110:22: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+escritorio\orquestrador\messenger.py:235:89: E501 Line too long (89 > 88)
+escritorio\orquestrador\messenger.py:241:89: E501 Line too long (92 > 88)
+escritorio\orquestrador\messenger.py:269:9: PLR0913 Too many arguments in function definition (6 > 5)
+escritorio\orquestrador\messenger.py:341:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\messenger.py:355:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\messenger.py:408:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\messenger.py:414:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\messenger.py:425:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\offers.py:15:1: UP035 [*] Import from `collections.abc` instead: `Iterable`
+escritorio\orquestrador\offers.py:96:41: PLR2004 Magic value used in comparison, consider replacing `70` with a constant variable
+escritorio\orquestrador\offers.py:109:9: PLR0912 Too many branches (13 > 12)
+escritorio\orquestrador\offers.py:132:89: E501 Line too long (101 > 88)
+escritorio\orquestrador\offers.py:150:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\offers.py:159:89: E501 Line too long (89 > 88)
+escritorio\orquestrador\offers.py:163:17: RUF046 Value being cast to `int` is already an integer
+escritorio\orquestrador\offers.py:193:42: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\orquestrador\offers.py:233:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\offers.py:241:89: E501 Line too long (115 > 88)
+escritorio\orquestrador\offers.py:256:89: E501 Line too long (98 > 88)
+escritorio\orquestrador\offers.py:263:89: E501 Line too long (114 > 88)
+escritorio\orquestrador\offers.py:323:45: PLR2004 Magic value used in comparison, consider replacing `70` with a constant variable
+escritorio\orquestrador\offers.py:354:5: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\offers.py:371:40: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+escritorio\orquestrador\offers.py:371:72: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+escritorio\orquestrador\offers.py:371:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\offers.py:372:50: PLR2004 Magic value used in comparison, consider replacing `0.35` with a constant variable
+escritorio\orquestrador\offers.py:373:27: PLR2004 Magic value used in comparison, consider replacing `0.6` with a constant variable
+escritorio\orquestrador\orchestrator.py:24:21: F401 [*] `.offers.OfferCandidate` imported but unused
+escritorio\orquestrador\orchestrator.py:80:89: E501 Line too long (110 > 88)
+escritorio\orquestrador\orchestrator.py:101:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\orchestrator.py:115:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\orchestrator.py:133:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\orchestrator.py:135:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\orchestrator.py:145:89: E501 Line too long (105 > 88)
+escritorio\orquestrador\orchestrator.py:146:89: E501 Line too long (107 > 88)
+escritorio\orquestrador\orchestrator.py:147:89: E501 Line too long (120 > 88)
+escritorio\orquestrador\orchestrator.py:151:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\orchestrator.py:152:89: E501 Line too long (102 > 88)
+escritorio\orquestrador\orchestrator.py:160:89: E501 Line too long (104 > 88)
+escritorio\orquestrador\orchestrator.py:178:89: E501 Line too long (103 > 88)
+escritorio\orquestrador\orchestrator.py:182:89: E501 Line too long (111 > 88)
+escritorio\orquestrador\orchestrator.py:194:89: E501 Line too long (92 > 88)
+escritorio\orquestrador\orchestrator.py:200:29: PLR2004 Magic value used in comparison, consider replacing `50000` with a constant variable
+escritorio\orquestrador\orchestrator.py:206:89: E501 Line too long (107 > 88)
+escritorio\orquestrador\orchestrator.py:211:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\orchestrator.py:215:89: E501 Line too long (117 > 88)
+escritorio\orquestrador\orchestrator.py:220:15: PLR0912 Too many branches (18 > 12)
+escritorio\orquestrador\orchestrator.py:234:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\orchestrator.py:379:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:380:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:381:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:381:45: F401 [*] `escritorio.dados.models.AdMetric` imported but unused
+escritorio\orquestrador\orchestrator.py:385:89: E501 Line too long (135 > 88)
+escritorio\orquestrador\orchestrator.py:390:17: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:393:17: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:397:89: E501 Line too long (154 > 88)
+escritorio\orquestrador\orchestrator.py:400:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\orchestrator.py:402:89: E501 Line too long (119 > 88)
+escritorio\orquestrador\orchestrator.py:403:89: E501 Line too long (103 > 88)
+escritorio\orquestrador\orchestrator.py:407:89: E501 Line too long (130 > 88)
+escritorio\orquestrador\orchestrator.py:418:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\orchestrator.py:441:89: E501 Line too long (135 > 88)
+escritorio\orquestrador\orchestrator.py:460:25: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\orquestrador\orchestrator.py:461:89: E501 Line too long (143 > 88)
+escritorio\orquestrador\orchestrator.py:467:89: E501 Line too long (138 > 88)
+escritorio\orquestrador\orchestrator.py:469:43: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\orquestrador\orchestrator.py:473:89: E501 Line too long (129 > 88)
+escritorio\orquestrador\orchestrator.py:496:89: E501 Line too long (135 > 88)
+escritorio\orquestrador\orchestrator.py:502:89: E501 Line too long (130 > 88)
+escritorio\orquestrador\orchestrator.py:526:89: E501 Line too long (133 > 88)
+escritorio\orquestrador\orchestrator.py:529:38: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\orquestrador\orchestrator.py:529:89: E501 Line too long (102 > 88)
+escritorio\orquestrador\orchestrator.py:531:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\orchestrator.py:533:89: E501 Line too long (128 > 88)
+escritorio\orquestrador\orchestrator.py:552:25: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\orquestrador\orchestrator.py:553:89: E501 Line too long (146 > 88)
+escritorio\orquestrador\orchestrator.py:559:89: E501 Line too long (127 > 88)
+escritorio\orquestrador\orchestrator.py:565:89: E501 Line too long (133 > 88)
+escritorio\orquestrador\orchestrator.py:571:89: E501 Line too long (110 > 88)
+escritorio\orquestrador\orchestrator.py:625:89: E501 Line too long (136 > 88)
+escritorio\orquestrador\orchestrator.py:642:89: E501 Line too long (137 > 88)
+escritorio\orquestrador\orchestrator.py:656:13: F841 Local variable `paused` is assigned to but never used
+escritorio\orquestrador\orchestrator.py:671:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\orchestrator.py:672:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\orchestrator.py:695:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\orchestrator.py:702:13: SIM105 Use `contextlib.suppress(RuntimeError)` instead of `try`-`except`-`pass`
+escritorio\orquestrador\orchestrator.py:703:17: RUF006 Store a reference to the return value of `asyncio.create_task`
+escritorio\orquestrador\orchestrator.py:744:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\orchestrator.py:745:89: E501 Line too long (102 > 88)
+escritorio\orquestrador\orchestrator.py:781:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\orchestrator.py:804:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\orchestrator.py:886:82: W292 [*] No newline at end of file
+escritorio\orquestrador\planner.py:43:89: E501 Line too long (89 > 88)
+escritorio\orquestrador\planner.py:106:9: PLR0913 Too many arguments in function definition (6 > 5)
+escritorio\orquestrador\planner.py:131:9: PLR0913 Too many arguments in function definition (7 > 5)
+escritorio\orquestrador\planner.py:149:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\planner.py:184:89: E501 Line too long (95 > 88)
+escritorio\orquestrador\planner.py:195:89: E501 Line too long (98 > 88)
+escritorio\orquestrador\planner.py:206:89: E501 Line too long (106 > 88)
+escritorio\orquestrador\planner.py:217:89: E501 Line too long (104 > 88)
+escritorio\orquestrador\planner.py:244:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\planner.py:255:89: E501 Line too long (100 > 88)
+escritorio\orquestrador\planner.py:259:9: F841 Local variable `mensageiro_id` is assigned to but never used
+escritorio\orquestrador\planner.py:266:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\planner.py:273:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\planner.py:276:89: E501 Line too long (110 > 88)
+escritorio\orquestrador\planner.py:289:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\planner.py:293:89: E501 Line too long (93 > 88)
+escritorio\orquestrador\planner.py:297:9: PLR0913 Too many arguments in function definition (8 > 5)
+escritorio\orquestrador\planner.py:316:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\planner.py:322:89: E501 Line too long (101 > 88)
+escritorio\orquestrador\planner.py:324:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\planner.py:325:89: E501 Line too long (104 > 88)
+escritorio\orquestrador\planner.py:346:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\planner.py:356:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\planner.py:358:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\planner.py:360:9: PLC0415 `import` should be at the top-level of a file
+escritorio\orquestrador\reports.py:14:1: UP035 [*] Import from `collections.abc` instead: `Iterable`, `Sequence`
+escritorio\orquestrador\reports.py:14:25: F401 [*] `typing.Iterable` imported but unused
+escritorio\orquestrador\reports.py:14:35: F401 [*] `typing.Sequence` imported but unused
+escritorio\orquestrador\reports.py:84:89: E501 Line too long (113 > 88)
+escritorio\orquestrador\reports.py:85:89: E501 Line too long (127 > 88)
+escritorio\orquestrador\reports.py:86:89: E501 Line too long (131 > 88)
+escritorio\orquestrador\reports.py:87:89: E501 Line too long (153 > 88)
+escritorio\orquestrador\reports.py:89:89: E501 Line too long (110 > 88)
+escritorio\orquestrador\reports.py:90:89: E501 Line too long (140 > 88)
+escritorio\orquestrador\reports.py:159:89: E501 Line too long (91 > 88)
+escritorio\orquestrador\reports.py:198:89: E501 Line too long (92 > 88)
+escritorio\orquestrador\treasury.py:188:89: E501 Line too long (89 > 88)
+escritorio\orquestrador\treasury.py:247:89: E501 Line too long (89 > 88)
+escritorio\orquestrador\treasury.py:267:89: E501 Line too long (102 > 88)
+escritorio\orquestrador\treasury.py:274:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\treasury.py:344:89: E501 Line too long (92 > 88)
+escritorio\orquestrador\treasury.py:415:89: E501 Line too long (94 > 88)
+escritorio\orquestrador\treasury.py:424:13: F841 Local variable `remaining` is assigned to but never used
+escritorio\orquestrador\treasury.py:428:89: E501 Line too long (90 > 88)
+escritorio\orquestrador\treasury.py:433:89: E501 Line too long (96 > 88)
+escritorio\orquestrador\treasury.py:446:13: F841 Local variable `offer_id` is assigned to but never used
+escritorio\orquestrador\treasury.py:456:89: E501 Line too long (97 > 88)
+escritorio\orquestrador\treasury.py:497:13: F841 Local variable `offer_id` is assigned to but never used
+escritorio\orquestrador\treasury.py:505:89: E501 Line too long (99 > 88)
+escritorio\orquestrador\treasury.py:532:13: F841 Local variable `ids` is assigned to but never used
+escritorio\testes\conftest.py:5:8: F401 [*] `os` imported but unused
+escritorio\testes\conftest.py:61:89: E501 Line too long (171 > 88)
+escritorio\testes\conftest.py:62:89: E501 Line too long (173 > 88)
+escritorio\testes\conftest.py:63:89: E501 Line too long (176 > 88)
+escritorio\testes\smoke_janela.py:21:36: RUF100 [*] Unused `noqa` directive (unused: `E402`)
+escritorio\testes\smoke_janela.py:49:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\smoke_janela.py:50:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\smoke_janela.py:51:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\smoke_janela.py:55:89: E501 Line too long (90 > 88)
+escritorio\testes\smoke_janela_ui.py:21:36: RUF100 [*] Unused `noqa` directive (unused: `E402`)
+escritorio\testes\smoke_janela_ui.py:51:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\smoke_janela_ui.py:58:89: E501 Line too long (90 > 88)
+escritorio\testes\smoke_painel.py:43:89: E501 Line too long (100 > 88)
+escritorio\testes\smoke_painel.py:45:89: E501 Line too long (92 > 88)
+escritorio\testes\smoke_painel.py:53:89: E501 Line too long (90 > 88)
+escritorio\testes\smoke_painel.py:61:89: E501 Line too long (95 > 88)
+escritorio\testes\smoke_painel.py:69:89: E501 Line too long (93 > 88)
+escritorio\testes\smoke_painel.py:72:89: E501 Line too long (91 > 88)
+escritorio\testes\smoke_painel.py:86:89: E501 Line too long (90 > 88)
+escritorio\testes\smoke_painel.py:90:89: E501 Line too long (99 > 88)
+escritorio\testes\test_database.py:3:37: F401 [*] `escritorio.dados.models.AgentRecord` imported but unused
+escritorio\testes\test_database.py:9:89: E501 Line too long (90 > 88)
+escritorio\testes\test_database.py:24:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_director.py:18:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_director.py:62:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_director.py:65:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_director.py:72:62: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\testes\test_e2e_pipeline.py:92:11: PLR0915 Too many statements (71 > 50)
+escritorio\testes\test_e2e_pipeline.py:108:56: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_e2e_pipeline.py:109:51: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_e2e_pipeline.py:132:52: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_e2e_pipeline.py:188:5: PLR0915 Too many statements (75 > 50)
+escritorio\testes\test_e2e_pipeline.py:191:15: PLR0915 Too many statements (71 > 50)
+escritorio\testes\test_e2e_pipeline.py:207:89: E501 Line too long (101 > 88)
+escritorio\testes\test_e2e_pipeline.py:214:89: E501 Line too long (97 > 88)
+escritorio\testes\test_fase0.py:6:8: F401 [*] `queue` imported but unused
+escritorio\testes\test_fase0.py:9:8: F401 [*] `os` imported but unused
+escritorio\testes\test_fase0.py:14:27: F401 [*] `unittest.mock.AsyncMock` imported but unused
+escritorio\testes\test_fase0.py:14:38: F401 [*] `unittest.mock.MagicMock` imported but unused
+escritorio\testes\test_fase0.py:14:49: F401 [*] `unittest.mock.patch` imported but unused
+escritorio\testes\test_fase0.py:16:8: F401 [*] `httpx` imported but unused
+escritorio\testes\test_fase0.py:19:47: F401 [*] `sqlmodel.func` imported but unused
+escritorio\testes\test_fase0.py:22:39: F401 [*] `escritorio.coletores.base.CollectorBase` imported but unused
+escritorio\testes\test_fase0.py:22:54: F401 [*] `escritorio.coletores.base.CollectorAuthError` imported but unused
+escritorio\testes\test_fase0.py:22:74: F401 [*] `escritorio.coletores.base.CollectorFormatError` imported but unused
+escritorio\testes\test_fase0.py:22:89: E501 Line too long (110 > 88)
+escritorio\testes\test_fase0.py:23:43: F401 [*] `escritorio.coletores.meta_ads.MetaAdsCollector` imported but unused
+escritorio\testes\test_fase0.py:24:53: F401 [*] `escritorio.agentes_reais.minerador_real.MineradorReal` imported but unused
+escritorio\testes\test_fase0.py:25:54: F401 [*] `escritorio.agentes_reais.tendencias_real.TendenciasReal` imported but unused
+escritorio\testes\test_fase0.py:27:37: F401 [*] `escritorio.dados.models.AgentLog` imported but unused
+escritorio\testes\test_fase0.py:29:40: F811 [*] Redefinition of unused `Settings` from line 21: `Settings` redefined here
+escritorio\testes\test_fase0.py:31:44: F401 [*] `escritorio.orquestrador.events.OfficeEvent` imported but unused
+escritorio\testes\test_fase0.py:35:89: E501 Line too long (96 > 88)
+escritorio\testes\test_fase0.py:78:89: E501 Line too long (171 > 88)
+escritorio\testes\test_fase0.py:79:89: E501 Line too long (173 > 88)
+escritorio\testes\test_fase0.py:80:89: E501 Line too long (176 > 88)
+escritorio\testes\test_fase0.py:106:89: E501 Line too long (101 > 88)
+escritorio\testes\test_fase0.py:107:30: PLR2004 Magic value used in comparison, consider replacing `1280` with a constant variable
+escritorio\testes\test_fase0.py:125:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:125:12: F811 [*] Redefinition of unused `os` from line 9: `os` redefined here
+escritorio\testes\test_fase0.py:205:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:205:43: F811 [*] Redefinition of unused `CollectorBase` from line 22: `CollectorBase` redefined here
+escritorio\testes\test_fase0.py:205:58: F811 [*] Redefinition of unused `CollectorFormatError` from line 22: `CollectorFormatError` redefined here
+escritorio\testes\test_fase0.py:205:89: E501 Line too long (94 > 88)
+escritorio\testes\test_fase0.py:206:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:211:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:214:34: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\testes\test_fase0.py:217:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:222:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:223:5: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+escritorio\testes\test_fase0.py:227:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:228:5: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+escritorio\testes\test_fase0.py:232:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:235:36: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\testes\test_fase0.py:241:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:241:43: F811 [*] Redefinition of unused `CollectorBase` from line 22: `CollectorBase` redefined here
+escritorio\testes\test_fase0.py:241:58: F811 [*] Redefinition of unused `CollectorFormatError` from line 22: `CollectorFormatError` redefined here
+escritorio\testes\test_fase0.py:241:89: E501 Line too long (94 > 88)
+escritorio\testes\test_fase0.py:242:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:247:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:251:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:256:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:261:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:268:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:268:43: F811 [*] Redefinition of unused `CollectorBase` from line 22: `CollectorBase` redefined here
+escritorio\testes\test_fase0.py:268:58: F811 [*] Redefinition of unused `CollectorAuthError` from line 22: `CollectorAuthError` redefined here
+escritorio\testes\test_fase0.py:268:89: E501 Line too long (92 > 88)
+escritorio\testes\test_fase0.py:269:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:274:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:278:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:283:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:299:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:300:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:309:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:314:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:320:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:322:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:324:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:326:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:328:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:338:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:338:57: F811 [*] Redefinition of unused `MineradorReal` from line 24: `MineradorReal` redefined here
+escritorio\testes\test_fase0.py:339:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:340:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:349:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:354:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:359:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:363:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:370:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:373:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:376:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:385:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:393:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:401:13: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+escritorio\testes\test_fase0.py:404:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:413:89: E501 Line too long (97 > 88)
+escritorio\testes\test_fase0.py:414:89: E501 Line too long (103 > 88)
+escritorio\testes\test_fase0.py:415:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:415:57: F811 [*] Redefinition of unused `MineradorReal` from line 24: `MineradorReal` redefined here
+escritorio\testes\test_fase0.py:416:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:416:43: F401 [*] `escritorio.coletores.base.CollectorResult` imported but unused
+escritorio\testes\test_fase0.py:417:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:417:12: F811 [*] Redefinition of unused `httpx` from line 16: `httpx` redefined here
+escritorio\testes\test_fase0.py:418:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:420:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:424:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:426:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:431:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:436:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:440:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:443:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:447:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:450:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:453:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:461:11: PLR0915 Too many statements (56 > 50)
+escritorio\testes\test_fase0.py:463:89: E501 Line too long (90 > 88)
+escritorio\testes\test_fase0.py:465:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:466:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:466:57: F811 [*] Redefinition of unused `MineradorReal` from line 24: `MineradorReal` redefined here
+escritorio\testes\test_fase0.py:466:57: F401 [*] `escritorio.agentes_reais.minerador_real.MineradorReal` imported but unused
+escritorio\testes\test_fase0.py:467:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:467:58: F811 [*] Redefinition of unused `TendenciasReal` from line 25: `TendenciasReal` redefined here
+escritorio\testes\test_fase0.py:467:58: F401 [*] `escritorio.agentes_reais.tendencias_real.TendenciasReal` imported but unused
+escritorio\testes\test_fase0.py:468:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:468:60: F401 [*] `escritorio.agentes_reais.analista_metricas.AnalistaMetricasReal` imported but unused
+escritorio\testes\test_fase0.py:469:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:470:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:478:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:487:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:492:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:498:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:501:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:514:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:517:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:519:89: E501 Line too long (127 > 88)
+escritorio\testes\test_fase0.py:520:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:525:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:526:89: E501 Line too long (112 > 88)
+escritorio\testes\test_fase0.py:527:89: E501 Line too long (91 > 88)
+escritorio\testes\test_fase0.py:528:89: E501 Line too long (93 > 88)
+escritorio\testes\test_fase0.py:529:89: E501 Line too long (98 > 88)
+escritorio\testes\test_fase0.py:530:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:532:89: E501 Line too long (89 > 88)
+escritorio\testes\test_fase0.py:533:89: E501 Line too long (94 > 88)
+escritorio\testes\test_fase0.py:534:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:535:89: E501 Line too long (153 > 88)
+escritorio\testes\test_fase0.py:536:89: E501 Line too long (158 > 88)
+escritorio\testes\test_fase0.py:537:89: E501 Line too long (157 > 88)
+escritorio\testes\test_fase0.py:538:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:541:89: E501 Line too long (138 > 88)
+escritorio\testes\test_fase0.py:542:89: E501 Line too long (104 > 88)
+escritorio\testes\test_fase0.py:543:13: F841 Local variable `sim_task_ids` is assigned to but never used
+escritorio\testes\test_fase0.py:543:89: E501 Line too long (97 > 88)
+escritorio\testes\test_fase0.py:544:89: E501 Line too long (103 > 88)
+escritorio\testes\test_fase0.py:546:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:548:89: E501 Line too long (90 > 88)
+escritorio\testes\test_fase0.py:550:89: E501 Line too long (106 > 88)
+escritorio\testes\test_fase0.py:553:47: PLR2004 Magic value used in comparison, consider replacing `13` with a constant variable
+escritorio\testes\test_fase0.py:554:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:565:89: E501 Line too long (91 > 88)
+escritorio\testes\test_fase0.py:566:89: E501 Line too long (95 > 88)
+escritorio\testes\test_fase0.py:567:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:568:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:575:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:580:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:586:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:589:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:602:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:605:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:606:89: E501 Line too long (113 > 88)
+escritorio\testes\test_fase0.py:610:89: E501 Line too long (91 > 88)
+escritorio\testes\test_fase0.py:611:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:613:47: PLR2004 Magic value used in comparison, consider replacing `12` with a constant variable
+escritorio\testes\test_fase0.py:614:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:616:89: E501 Line too long (91 > 88)
+escritorio\testes\test_fase0.py:617:89: E501 Line too long (93 > 88)
+escritorio\testes\test_fase0.py:618:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:620:89: E501 Line too long (115 > 88)
+escritorio\testes\test_fase0.py:621:89: E501 Line too long (116 > 88)
+escritorio\testes\test_fase0.py:622:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:634:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:635:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:644:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:649:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:655:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:658:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:661:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:664:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:668:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:671:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:685:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:689:9: F841 Local variable `repository` is assigned to but never used
+escritorio\testes\test_fase0.py:690:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:693:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:696:89: E501 Line too long (103 > 88)
+escritorio\testes\test_fase0.py:698:89: E501 Line too long (109 > 88)
+escritorio\testes\test_fase0.py:700:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:703:13: F841 Local variable `deleted` is assigned to but never used
+escritorio\testes\test_fase0.py:703:89: E501 Line too long (107 > 88)
+escritorio\testes\test_fase0.py:705:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:708:38: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+escritorio\testes\test_fase0.py:711:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:719:89: E501 Line too long (90 > 88)
+escritorio\testes\test_fase0.py:720:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:720:31: F811 [*] Redefinition of unused `MagicMock` from line 14: `MagicMock` redefined here
+escritorio\testes\test_fase0.py:720:42: F811 [*] Redefinition of unused `AsyncMock` from line 14: `AsyncMock` redefined here
+escritorio\testes\test_fase0.py:720:42: F401 [*] `unittest.mock.AsyncMock` imported but unused
+escritorio\testes\test_fase0.py:721:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:722:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:723:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:724:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:725:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:725:44: F401 [*] `escritorio.config.settings.Settings` imported but unused
+escritorio\testes\test_fase0.py:726:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:727:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:728:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:733:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:735:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:740:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:745:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:756:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:759:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:766:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:771:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:780:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_fase0.py:781:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:784:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:787:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:790:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:795:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:801:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:804:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:807:42: PLR2004 Magic value used in comparison, consider replacing `3.5` with a constant variable
+escritorio\testes\test_fase0.py:814:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:816:1: W293 [*] Blank line contains whitespace
+escritorio\testes\test_fase0.py:824:34: W292 [*] No newline at end of file
+escritorio\testes\test_metricas.py:5:8: F401 [*] `tempfile` imported but unused
+escritorio\testes\test_metricas.py:10:47: F401 [*] `escritorio.dados.models.Lead` imported but unused
+escritorio\testes\test_metricas.py:12:89: E501 Line too long (105 > 88)
+escritorio\testes\test_metricas.py:65:89: E501 Line too long (171 > 88)
+escritorio\testes\test_metricas.py:66:89: E501 Line too long (173 > 88)
+escritorio\testes\test_metricas.py:67:89: E501 Line too long (176 > 88)
+escritorio\testes\test_metricas.py:92:43: PLR2004 Magic value used in comparison, consider replacing `1234.56` with a constant variable
+escritorio\testes\test_metricas.py:93:43: PLR2004 Magic value used in comparison, consider replacing `1234.56` with a constant variable
+escritorio\testes\test_metricas.py:94:42: PLR2004 Magic value used in comparison, consider replacing `1234.56` with a constant variable
+escritorio\testes\test_metricas.py:95:40: PLR2004 Magic value used in comparison, consider replacing `1234.0` with a constant variable
+escritorio\testes\test_metricas.py:96:40: PLR2004 Magic value used in comparison, consider replacing `1234.0` with a constant variable
+escritorio\testes\test_metricas.py:97:46: PLR2004 Magic value used in comparison, consider replacing `1234.56` with a constant variable
+escritorio\testes\test_metricas.py:104:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_metricas.py:107:23: PLR2004 Magic value used in comparison, consider replacing `2024` with a constant variable
+escritorio\testes\test_metricas.py:114:24: PLR2004 Magic value used in comparison, consider replacing `2024` with a constant variable
+escritorio\testes\test_metricas.py:122:89: E501 Line too long (90 > 88)
+escritorio\testes\test_metricas.py:123:89: E501 Line too long (90 > 88)
+escritorio\testes\test_metricas.py:124:89: E501 Line too long (90 > 88)
+escritorio\testes\test_metricas.py:132:23: PLR2004 Magic value used in comparison, consider replacing `24` with a constant variable
+escritorio\testes\test_metricas.py:140:28: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+escritorio\testes\test_metricas.py:148:23: PLR2004 Magic value used in comparison, consider replacing `150.50` with a constant variable
+escritorio\testes\test_metricas.py:149:28: PLR2004 Magic value used in comparison, consider replacing `10000` with a constant variable
+escritorio\testes\test_metricas.py:150:25: PLR2004 Magic value used in comparison, consider replacing `500` with a constant variable
+escritorio\testes\test_metricas.py:151:25: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable
+escritorio\testes\test_metricas.py:152:25: PLR2004 Magic value used in comparison, consider replacing `2000.00` with a constant variable
+escritorio\testes\test_metricas.py:153:26: PLR2004 Magic value used in comparison, consider replacing `3000` with a constant variable
+escritorio\testes\test_metricas.py:172:20: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+escritorio\testes\test_metricas.py:179:20: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+escritorio\testes\test_metricas.py:322:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_metricas.py:325:89: E501 Line too long (202 > 88)
+escritorio\testes\test_metricas.py:326:89: E501 Line too long (199 > 88)
+escritorio\testes\test_metricas.py:327:89: E501 Line too long (197 > 88)
+escritorio\testes\test_metricas.py:329:89: E501 Line too long (198 > 88)
+escritorio\testes\test_metricas.py:331:89: E501 Line too long (199 > 88)
+escritorio\testes\test_metricas.py:339:27: PLR2004 Magic value used in comparison, consider replacing `1500` with a constant variable
+escritorio\testes\test_metricas.py:346:89: E501 Line too long (120 > 88)
+escritorio\testes\test_metricas.py:357:31: PLR2004 Magic value used in comparison, consider replacing `197.0` with a constant variable
+escritorio\testes\test_metricas.py:364:89: E501 Line too long (108 > 88)
+escritorio\testes\test_metricas.py:369:89: E501 Line too long (89 > 88)
+escritorio\testes\test_metricas.py:383:89: E501 Line too long (110 > 88)
+escritorio\testes\test_metricas.py:426:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_metricas.py:431:19: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+escritorio\testes\test_metricas.py:436:17: RUF059 Unpacked variable `err2` is never used
+escritorio\testes\test_metricas.py:438:20: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+escritorio\testes\test_metricas.py:440:89: E501 Line too long (108 > 88)
+escritorio\testes\test_metricas.py:445:35: W292 [*] No newline at end of file
+escritorio\testes\test_ollama.py:12:89: E501 Line too long (106 > 88)
+escritorio\testes\test_ollama.py:15:89: E501 Line too long (102 > 88)
+escritorio\testes\test_ollama.py:26:89: E501 Line too long (106 > 88)
+escritorio\testes\test_ollama.py:29:89: E501 Line too long (102 > 88)
+escritorio\testes\test_ollama.py:31:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\testes\test_orchestrator.py:10:89: E501 Line too long (94 > 88)
+escritorio\testes\test_orchestrator.py:37:43: PLR2004 Magic value used in comparison, consider replacing `12` with a constant variable
+escritorio\testes\test_pipeline.py:23:5: F401 [*] `escritorio.orquestrador.messenger.MessageState` imported but unused
+escritorio\testes\test_pipeline.py:54:21: PLR2004 Magic value used in comparison, consider replacing `80` with a constant variable
+escritorio\testes\test_pipeline.py:69:20: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+escritorio\testes\test_pipeline.py:92:27: PLR2004 Magic value used in comparison, consider replacing `6` with a constant variable
+escritorio\testes\test_pipeline.py:121:28: PLR2004 Magic value used in comparison, consider replacing `50.0` with a constant variable
+escritorio\testes\test_pipeline.py:128:28: PLR2004 Magic value used in comparison, consider replacing `70.0` with a constant variable
+escritorio\testes\test_pipeline.py:129:31: PLR2004 Magic value used in comparison, consider replacing `70.0` with a constant variable
+escritorio\testes\test_pipeline.py:137:45: PLR2004 Magic value used in comparison, consider replacing `25.0` with a constant variable
+escritorio\testes\test_pipeline.py:144:32: PLR2004 Magic value used in comparison, consider replacing `25.0` with a constant variable
+escritorio\testes\test_pipeline.py:150:28: PLR2004 Magic value used in comparison, consider replacing `25.0` with a constant variable
+escritorio\testes\test_pipeline.py:151:31: PLR2004 Magic value used in comparison, consider replacing `25.0` with a constant variable
+escritorio\testes\test_pipeline.py:171:35: PLR2004 Magic value used in comparison, consider replacing `7` with a constant variable
+escritorio\testes\test_pipeline.py:179:30: PLR2004 Magic value used in comparison, consider replacing `20.0` with a constant variable
+escritorio\testes\test_pipeline.py:180:34: PLR2004 Magic value used in comparison, consider replacing `130.0` with a constant variable
+escritorio\testes\test_pipeline.py:186:89: E501 Line too long (114 > 88)
+escritorio\testes\test_pipeline.py:197:89: E501 Line too long (121 > 88)
+escritorio\testes\test_pipeline.py:218:89: E501 Line too long (116 > 88)
+escritorio\testes\test_pipeline.py:259:33: PLR2004 Magic value used in comparison, consider replacing `0.75` with a constant variable
+escritorio\testes\test_pipeline.py:270:89: E501 Line too long (107 > 88)
+escritorio\testes\test_pipeline.py:272:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:278:27: PLR2004 Magic value used in comparison, consider replacing `90.0` with a constant variable
+escritorio\testes\test_pipeline.py:378:31: PLR2004 Magic value used in comparison, consider replacing `11` with a constant variable
+escritorio\testes\test_pipeline.py:409:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:430:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:431:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:449:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:450:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:460:28: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\testes\test_pipeline.py:462:54: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:463:49: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:464:55: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:465:57: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:471:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:472:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:481:54: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:482:49: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:483:46: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_pipeline.py:489:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_pipeline.py:509:46: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+escritorio\testes\test_scene.py:12:5: PLC0415 `import` should be at the top-level of a file
+escritorio\testes\test_ui_comandos.py:8:8: F401 [*] `asyncio` imported but unused
+escritorio\testes\test_ui_comandos.py:11:8: F401 [*] `pytest` imported but unused
+escritorio\testes\test_ui_comandos.py:194:89: E501 Line too long (90 > 88)
+escritorio\testes\test_ui_comandos.py:268:49: PLR2004 Magic value used in comparison, consider replacing `175.0` with a constant variable
+escritorio\testes\test_ui_comandos.py:269:56: PLR2004 Magic value used in comparison, consider replacing `25.0` with a constant variable
+escritorio\testes\test_ui_comandos.py:289:28: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\ui\app.py:25:53: F401 [*] `.theme.money` imported but unused
+escritorio\ui\app.py:38:89: E501 Line too long (91 > 88)
+escritorio\ui\app.py:97:89: E501 Line too long (98 > 88)
+escritorio\ui\app.py:124:89: E501 Line too long (92 > 88)
+escritorio\ui\app.py:127:89: E501 Line too long (93 > 88)
+escritorio\ui\app.py:130:89: E501 Line too long (92 > 88)
+escritorio\ui\app.py:161:9: PLR0911 Too many return statements (13 > 6)
+escritorio\ui\app.py:161:9: PLR0912 Too many branches (24 > 12)
+escritorio\ui\app.py:161:9: PLR0915 Too many statements (91 > 50)
+escritorio\ui\app.py:211:30: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+escritorio\ui\app.py:220:30: PLR2004 Magic value used in comparison, consider replacing `4` with a constant variable
+escritorio\ui\app.py:229:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+escritorio\ui\app.py:272:89: E501 Line too long (90 > 88)
+escritorio\ui\app.py:348:9: PLR0912 Too many branches (16 > 12)
+escritorio\ui\app.py:362:17: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+escritorio\ui\app.py:364:81: PLR2004 Magic value used in comparison, consider replacing `1.5` with a constant variable
+escritorio\ui\app.py:390:89: E501 Line too long (89 > 88)
+escritorio\ui\app.py:400:9: PLC0415 `import` should be at the top-level of a file
+escritorio\ui\app.py:410:9: PLR0912 Too many branches (15 > 12)
+escritorio\ui\app.py:431:89: E501 Line too long (114 > 88)
+escritorio\ui\app.py:488:89: E501 Line too long (98 > 88)
+escritorio\ui\app.py:542:89: E501 Line too long (104 > 88)
+escritorio\ui\app.py:551:42: PLR2004 Magic value used in comparison, consider replacing `0.7` with a constant variable
+escritorio\ui\app.py:580:89: E501 Line too long (92 > 88)
+escritorio\ui\app.py:600:57: PLR2004 Magic value used in comparison, consider replacing `2.0` with a constant variable
+escritorio\ui\app.py:629:5: PLC0415 `import` should be at the top-level of a file
+escritorio\ui\app.py:630:5: PLC0415 `import` should be at the top-level of a file
+escritorio\ui\app.py:638:5: PLC0415 `import` should be at the top-level of a file
+escritorio\ui\app.py:652:26: PLR2004 Magic value used in comparison, consider replacing `100` with a constant variable
+escritorio\ui\app.py:660:89: E501 Line too long (106 > 88)
+escritorio\ui\app.py:661:89: E501 Line too long (117 > 88)
+escritorio\ui\app.py:674:21: W292 [*] No newline at end of file
+escritorio\ui\dashboard.py:22:5: PLR0913 Too many arguments in function definition (7 > 5)
+escritorio\ui\dashboard.py:36:89: E501 Line too long (104 > 88)
+escritorio\ui\dashboard.py:45:89: E501 Line too long (112 > 88)
+escritorio\ui\dashboard.py:59:89: E501 Line too long (89 > 88)
+escritorio\ui\dashboard.py:66:57: RUF010 [*] Use explicit conversion flag
+escritorio\ui\dashboard.py:76:37: PLR2004 Magic value used in comparison, consider replacing `70` with a constant variable
+escritorio\ui\dashboard.py:76:67: PLR2004 Magic value used in comparison, consider replacing `45` with a constant variable
+escritorio\ui\dashboard.py:95:89: E501 Line too long (100 > 88)
+escritorio\ui\dashboard.py:142:89: E501 Line too long (90 > 88)
+escritorio\ui\dashboard.py:186:89: E501 Line too long (107 > 88)
+escritorio\ui\dashboard.py:191:89: E501 Line too long (95 > 88)
+escritorio\ui\dashboard.py:199:89: E501 Line too long (89 > 88)
+escritorio\ui\dashboard.py:204:5: PLR0915 Too many statements (74 > 50)
+escritorio\ui\dashboard.py:225:89: E501 Line too long (95 > 88)
+escritorio\ui\dashboard.py:227:89: E501 Line too long (101 > 88)
+escritorio\ui\dashboard.py:228:89: E501 Line too long (106 > 88)
+escritorio\ui\dashboard.py:241:89: E501 Line too long (107 > 88)
+escritorio\ui\dashboard.py:251:89: E501 Line too long (96 > 88)
+escritorio\ui\dashboard.py:253:89: E501 Line too long (103 > 88)
+escritorio\ui\dashboard.py:255:89: E501 Line too long (101 > 88)
+escritorio\ui\dashboard.py:261:89: E501 Line too long (91 > 88)
+escritorio\ui\dashboard.py:271:89: E501 Line too long (91 > 88)
+escritorio\ui\dashboard.py:277:89: E501 Line too long (100 > 88)
+escritorio\ui\dashboard.py:297:89: E501 Line too long (91 > 88)
+escritorio\ui\dashboard.py:307:89: E501 Line too long (93 > 88)
+escritorio\ui\dashboard.py:310:89: E501 Line too long (96 > 88)
+escritorio\ui\dashboard.py:311:89: E501 Line too long (94 > 88)
+escritorio\ui\dashboard.py:325:89: E501 Line too long (101 > 88)
+escritorio\ui\dashboard.py:327:89: E501 Line too long (93 > 88)
+escritorio\ui\dashboard.py:341:16: PLR2004 Magic value used in comparison, consider replacing `732` with a constant variable
+escritorio\ui\dashboard.py:345:89: E501 Line too long (98 > 88)
+escritorio\ui\scene.py:55:89: E501 Line too long (92 > 88)
+escritorio\ui\scene.py:74:89: E501 Line too long (97 > 88)
+escritorio\ui\scene.py:85:89: E501 Line too long (92 > 88)
+escritorio\ui\scene.py:86:89: E501 Line too long (100 > 88)
+escritorio\ui\scene.py:101:89: E501 Line too long (91 > 88)
+escritorio\ui\scene.py:109:89: E501 Line too long (89 > 88)
+escritorio\ui\scene.py:111:89: E501 Line too long (96 > 88)
+escritorio\ui\scene.py:112:89: E501 Line too long (112 > 88)
+escritorio\ui\scene.py:126:89: E501 Line too long (91 > 88)
+escritorio\ui\scene.py:130:89: E501 Line too long (105 > 88)
+escritorio\ui\scene.py:131:89: E501 Line too long (93 > 88)
+escritorio\ui\scene.py:135:89: E501 Line too long (94 > 88)
+escritorio\ui\scene.py:157:89: E501 Line too long (107 > 88)
+escritorio\ui\scene.py:160:89: E501 Line too long (89 > 88)
+escritorio\ui\scene.py:162:89: E501 Line too long (89 > 88)
+escritorio\ui\scene.py:169:89: E501 Line too long (96 > 88)
+escritorio\ui\scene.py:170:89: E501 Line too long (91 > 88)
+escritorio\ui\scene.py:173:89: E501 Line too long (89 > 88)
+escritorio\ui\scene.py:197:89: E501 Line too long (96 > 88)
+escritorio\ui\scene.py:202:89: E501 Line too long (97 > 88)
+escritorio\ui\scene.py:208:89: E501 Line too long (92 > 88)
+escritorio\ui\scene.py:210:89: E501 Line too long (93 > 88)
+escritorio\ui\scene.py:224:89: E501 Line too long (103 > 88)
+escritorio\ui\scene.py:225:89: E501 Line too long (91 > 88)
+escritorio\ui\scene.py:227:89: E501 Line too long (121 > 88)
+escritorio\ui\scene.py:234:89: E501 Line too long (97 > 88)
+escritorio\ui\scene.py:237:89: E501 Line too long (120 > 88)
+escritorio\ui\scene.py:238:89: E501 Line too long (110 > 88)
+escritorio\ui\theme.py:56:5: PLR0913 Too many arguments in function definition (7 > 5)
+escritorio\ui\theme.py:87:89: E501 Line too long (101 > 88)
+escritorio\ui\theme.py:91:5: PLR0913 Too many arguments in function definition (6 > 5)
+Found 1123 errors.
+[*] 286 fixable with the `--fix` option (36 hidden fixes can be enabled with the `--unsafe-fixes` option).

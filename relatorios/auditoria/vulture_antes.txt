@@ -1,0 +1,6 @@
+escritorio\coletores\base.py:12: unused import 'urlparse' (90% confidence)
+escritorio\metricas\importador.py:10: unused import 'Decimal' (90% confidence)
+escritorio\metricas\importador.py:10: unused import 'InvalidOperation' (90% confidence)
+escritorio\testes\test_fase0.py:14: unused import 'AsyncMock' (90% confidence)
+escritorio\testes\test_fase0.py:14: unused import 'patch' (90% confidence)
+escritorio\testes\test_fase0.py:720: unused import 'AsyncMock' (90% confidence)

@@ -1,0 +1,2 @@
+Coloque aqui PNGs próprios (<agent_id>.png) no mesmo layout da folha gerada.
+Eles têm prioridade sobre os gerados.

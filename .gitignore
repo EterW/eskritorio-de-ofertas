@@ -1,0 +1,43 @@
+# ===== Segredos e configuração local (NUNCA no git) =====
+# Chaves ficam em variáveis de ambiente (setx). O arquivo de exemplo vai no git.
+escritorio/config/settings.json
+config/settings.json
+.env
+*.env
+.env.*
+!.env.age.example
+*.age
+
+# ===== Dados do escritório (banco, logs, mensagens, cache) =====
+dados/
+escritorio/dados/*.db
+escritorio/dados/*.db-*
+escritorio/dados/*.json
+escritorio/dados/logs/
+escritorio/dados/cache/
+*.log
+
+# ===== Saídas geradas pelo app =====
+relatorios/*.html
+relatorios/*.md
+relatorios/*.pdf
+relatorios/squads/
+relatorios/semanal_*.md
+# documentos do projeto que ficam no git
+!relatorios/REPOSITORIOS_AGENCIA.md
+!relatorios/PROMPT_NOVAS_FONTES.md
+
+# ===== Python, ferramentas e editores =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.spec
+.idea/
+.vscode/
+.claude/settings.local.json
