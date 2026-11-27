@@ -9,7 +9,7 @@ config/settings.json
 *.age
 
 # ===== Dados do escritório (banco, logs, mensagens, cache) =====
-dados/
+/dados/
 escritorio/dados/*.db
 escritorio/dados/*.db-*
 escritorio/dados/*.json
