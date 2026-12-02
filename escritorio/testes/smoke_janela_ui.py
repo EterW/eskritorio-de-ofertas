@@ -15,7 +15,7 @@ import pygame
 import pygame_gui
 
 from escritorio.ui.app import OfficeApp
-from escritorio.ui.theme import BASE_HEIGHT, BASE_WIDTH, COLORS
+from escritorio.ui.tema import BASE_HEIGHT, BASE_WIDTH, COLORS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from smoke_painel import SNAPSHOT

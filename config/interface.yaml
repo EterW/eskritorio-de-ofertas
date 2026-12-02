@@ -1,0 +1,7 @@
+# Preferências da interface do Escritório (editáveis pela tela Configurações)
+#
+# A tela troca cada valor na própria linha: estes comentários continuam aqui.
+
+natal:
+  modo: "ligado"          # auto (1 dez a 6 jan) | ligado | desligado
+  agentes_com_gorro: "diretor, mensageiro, verificador, tesoureiro, analista_metricas, social"   # ids separados por vírgula

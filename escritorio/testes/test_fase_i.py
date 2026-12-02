@@ -113,14 +113,14 @@ def test_moveis_sao_obstaculos_na_navegacao():
         assert not g.livre(g.celula(m.center)), m
 
 
-def test_pausa_alterna_entre_cafe_telefone_e_nada():
+def test_pausa_alterna_entre_cafe_telefone_alongar_e_nada():
     x, y = AGENT_POSITIONS["minerador"]
     ator = Ator("minerador", float(x), float(y))
     ator.destino = (x, y)
     ator.status = "PARADO"
     assert ator.sentado
     vistos = {pausa_sentado(ator, t) for t in range(0, 300, 5)}
-    assert vistos == {"cafe", "telefone", None}
+    assert vistos == {"cafe", "telefone", "alongar", None}
     ator.status = "TRABALHANDO"
     assert pausa_sentado(ator, 10) is None  # trabalhando, digita (sem caneca)
 

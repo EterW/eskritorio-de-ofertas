@@ -1,0 +1,36 @@
+# Base de conhecimento — Fuzenix + Órbita (Eduzz)
+#
+# Cada fato tem um status:
+#   confirmado — verificado em fonte oficial
+#   informado  — dito pelo responsável, ainda falta fonte oficial
+#   confirmar  — não afirmar como verdade; exige revisão humana
+#
+# Regra do agente Social Media: só afirma fatos confirmado/informado.
+# Menção a algo "confirmar" ou fora desta base vira aviso e exige revisão humana.
+
+orbita_eduzz:
+  - fato: "Eduzz é plataforma de vendas e pagamentos para produtores e afiliados"
+    status: confirmado
+  - fato: "Órbita é o painel da Eduzz: produtos, vendas, links, afiliados, coprodutores e financeiro"
+    status: confirmado
+  - fato: "Coprodução permite dividir o lucro com pagamentos automatizados"
+    status: confirmado
+
+fuzenix:
+  - fato: "Plataforma all-in-one para infoprodutores, coprodutores e gestores de tráfego"
+    status: informado
+  - fato: "Player de vídeo próprio com VSL interativa"
+    status: informado
+  - fato: "Construtor de páginas e funis com IA"
+    status: informado
+  - fato: "Rastreamento com Pixel e API de Conversões"
+    status: informado
+  - fato: "Inteligência de ofertas escaladas"
+    status: informado
+  - fato: "Recuperação de carrinho abandonado no WhatsApp"
+    status: informado
+
+integracao:
+  # NÃO afirmar "nativa" até virar confirmado.
+  - fato: "Integração Fuzenix ↔ Eduzz (Órbita)"
+    status: confirmar

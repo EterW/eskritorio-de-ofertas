@@ -70,7 +70,7 @@ def test_cada_agente_tem_visual_proprio():
     assert len(set(folhas.values())) == len(folhas)
     assert gerador.VISUAIS["diretor"].acessorio == "gravata"
     assert gerador.VISUAIS["mensageiro"].acessorio == "headset"
-    assert gerador.VISUAIS["verificador"].acessorio == "prancheta"
+    assert gerador.VISUAIS["verificador"].item == "prancheta"
     assert gerador.VISUAIS["analista_metricas"].acessorio == "oculos"
 
 

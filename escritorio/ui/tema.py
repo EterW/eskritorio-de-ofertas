@@ -1,7 +1,9 @@
 """Sistema de design do Escritório de Ofertas (fonte única da UI).
 
-Toda cor, tamanho de fonte, espaçamento e raio usados no topo, no painel
-direito, na barra de ações e no chat vêm daqui. Nada de valor "solto".
+Toda cor, tamanho de fonte, espaçamento e raio vêm de ``tokens.py``; este
+módulo junta os utilitários de desenho (texto, caixa, barra), a paleta da
+cena isométrica e as funções históricas ``draw_text``/``draw_panel``/
+``wrap_lines`` (antes em ``theme.py``, agora unificadas aqui).
 
 Também guarda o ``Quadro``: o contexto de um frame desenhado. Cada função de
 desenho registra nele os textos (para o teste de sobreposição), as áreas
@@ -18,36 +20,32 @@ from typing import Any
 
 import pygame
 
-# ===== Cores =====
-Cor = tuple[int, int, int]
+from . import tokens
+
+# ===== Cores (derivadas dos tokens; nomes antigos mantidos para quem usa) =====
+Cor = tokens.Cor
 
 
 def _hex(valor: str) -> Cor:
-    valor = valor.lstrip("#")
-    return (int(valor[0:2], 16), int(valor[2:4], 16), int(valor[4:6], 16))
+    return tokens.cor_de_hex(valor)
 
 
 COR: dict[str, Cor] = {
-    "fundo": _hex("#0E1116"),
-    "superficie": _hex("#161B22"),
-    "elevada": _hex("#1C2230"),
-    "borda": _hex("#2A3140"),
-    "texto": _hex("#E6EDF3"),
-    "texto_2": _hex("#8B949E"),
-    "destaque": _hex("#4FC3F7"),
-    "sucesso": _hex("#3FB950"),
-    "alerta": _hex("#D29922"),
-    "erro": _hex("#F85149"),
-    # derivadas (mistura com o fundo) para trilhas de barra e hover
-    "trilha": _hex("#232A36"),
-    "hover": _hex("#222A38"),
+    **tokens.COR,
+    # nomes históricos do painel → tokens
+    "superficie": tokens.COR["painel"],
+    "elevada": tokens.COR["painel_alto"],
+    "texto_2": tokens.COR["texto_suave"],
+    "erro": tokens.COR["perigo"],
+    "trilha": tokens.TRILHA,
+    "hover": tokens.HOVER,
 }
 
 # ===== Tipografia =====
-TAM_PEQ = 11
-TAM_DADO = 13
-TAM_SUB = 16
-TAM_TIT = 20
+TAM_PEQ = tokens.T_LEGENDA
+TAM_DADO = tokens.T_CORPO
+TAM_SUB = tokens.T_SUB
+TAM_TIT = tokens.T_TITULO
 
 _FONTES_WIN = Path("C:/Windows/Fonts")
 _FONTE_DADOS = ("segoeui.ttf", "segoeui, arial, sans")
@@ -55,13 +53,15 @@ _FONTE_DADOS_BOLD = ("seguisb.ttf", "segoeui, arial, sans")
 _FONTE_TITULO = ("consolab.ttf", "consolas, monospace")
 
 # ===== Espaçamento (grade de 4 px) =====
-G = 4
-RAIO = 8
-BORDA = 1
+G = tokens.E1
+RAIO = tokens.RAIO_P
+BORDA = tokens.BORDA
 
 # ===== Layout da janela (canvas base 1280×800, escalado para a janela) =====
 LARGURA = 1280
 ALTURA = 800
+BASE_WIDTH = LARGURA
+BASE_HEIGHT = ALTURA
 TOPO_H = 44
 PAINEL_W = 360
 PAINEL_X = LARGURA - PAINEL_W  # 920
@@ -159,6 +159,18 @@ class Clicavel:
     dado: Any = None
 
 
+@dataclass(slots=True)
+class Controle:
+    """Componente interativo desenhado no frame (habilitado ou não), para testes e layout."""
+
+    rect: pygame.Rect
+    acao: str
+    dado: Any
+    rotulo: str
+    habilitado: bool
+    regiao: str
+
+
 @dataclass
 class Quadro:
     """Registro do que foi desenhado neste frame."""
@@ -166,10 +178,34 @@ class Quadro:
     textos: list[tuple[str, pygame.Rect, str]] = field(default_factory=list)  # (regiao, rect, texto)
     clicaveis: list[Clicavel] = field(default_factory=list)
     tooltips: list[tuple[pygame.Rect, str]] = field(default_factory=list)
+    controles: list[Controle] = field(default_factory=list)
+    rolaveis: list[tuple[pygame.Rect, str]] = field(default_factory=list)
     regiao: str = ""
 
     def clicavel(self, rect: pygame.Rect, acao: str, dado: Any = None) -> None:
         self.clicaveis.append(Clicavel(pygame.Rect(rect), acao, dado))
+
+    def controle(self, rect: pygame.Rect, acao: str, dado: Any, rotulo: str, habilitado: bool) -> None:
+        """Registra um controle; só os habilitados recebem clique."""
+        self.controles.append(Controle(pygame.Rect(rect), acao, dado, rotulo, habilitado, self.regiao))
+        if habilitado:
+            self.clicavel(rect, acao, dado)
+
+    def rolavel(self, rect: pygame.Rect, ident: str) -> None:
+        self.rolaveis.append((pygame.Rect(rect), ident))
+
+    def rolavel_em(self, pos: tuple[int, int]) -> str | None:
+        for rect, ident in reversed(self.rolaveis):
+            if rect.collidepoint(pos):
+                return ident
+        return None
+
+    def achar(self, rotulo: str) -> Controle | None:
+        """Primeiro controle com esse rótulo (usado pelos testes de clique simulado)."""
+        for item in self.controles:
+            if item.rotulo == rotulo:
+                return item
+        return None
 
     def tooltip(self, rect: pygame.Rect, texto: str) -> None:
         self.tooltips.append((pygame.Rect(rect), texto))
@@ -259,3 +295,99 @@ def com_regiao(q: Quadro | None, regiao: str, desenhar: Callable[[], Any]) -> An
         return desenhar()
     finally:
         q.regiao = anterior
+
+
+# ===== Cena isométrica (paleta de arte, antes em theme.py) =====
+
+COLORS: dict[str, Cor] = {
+    **tokens.PALETA_CENA,
+    # nomes de UI usados pela cena → tokens
+    "bg": tokens.COR["fundo"],
+    "panel": tokens.COR["painel"],
+    "panel_light": tokens.COR["painel_alto"],
+    "line": tokens.COR["borda"],
+    "text": tokens.COR["texto"],
+    "muted": tokens.COR["texto_suave"],
+    "blue": tokens.COR["destaque"],
+    "green": tokens.COR["sucesso"],
+    "yellow": tokens.COR["alerta"],
+    "red": tokens.COR["perigo"],
+}
+
+
+@lru_cache(maxsize=32)
+def _fonte_cena(tamanho: int) -> pygame.font.Font:
+    return _carregar("consola.ttf", "consolas, monospace", tamanho)
+
+
+def fonte_cena(tamanho: int) -> pygame.font.Font:
+    """Fonte de terminal da cena (visual pixel/retrô). Refaz o cache se o pygame reiniciou."""
+    if not pygame.font.get_init():
+        pygame.font.init()
+    f = _fonte_cena(tamanho)
+    try:
+        f.size("")
+    except pygame.error:
+        _carregar.cache_clear()
+        _fonte_cena.cache_clear()
+        f = _fonte_cena(tamanho)
+    return f
+
+
+def _rgb(cor: str | Cor) -> Cor:
+    return COLORS.get(cor, COR.get(cor, tokens.COR["texto"])) if isinstance(cor, str) else cor
+
+
+def draw_text(
+    surface: pygame.Surface,
+    text: str,
+    position: tuple[int, int],
+    *,
+    color: str | Cor = "text",
+    size: int = TAM_DADO,
+    max_width: int | None = None,
+    line_height: int | None = None,
+) -> int:
+    """Desenha texto da cena (quebra linhas se ``max_width``) e devolve a altura usada."""
+    f = fonte_cena(size)
+    rgb = _rgb(color)
+    linhas = [text] if max_width is None else wrap_lines(text, max_width, size)
+    altura = line_height or size + G
+    for indice, linha in enumerate(linhas):
+        surface.blit(f.render(linha, True, rgb), (position[0], position[1] + indice * altura))
+    return len(linhas) * altura if len(linhas) > 1 else f.get_height()
+
+
+def draw_panel(
+    surface: pygame.Surface,
+    rect: pygame.Rect,
+    *,
+    fill: str | Cor = "panel",
+    border: str | Cor = "line",
+    width: int = BORDA,
+    radius: int = 0,
+) -> None:
+    pygame.draw.rect(surface, _rgb(fill), rect, border_radius=radius)
+    if width:
+        pygame.draw.rect(surface, _rgb(border), rect, width=width, border_radius=radius)
+
+
+def wrap_lines(text: str, width: int, size: int = TAM_DADO) -> list[str]:
+    linhas: list[str] = []
+    f = fonte_cena(size)
+    for paragrafo in text.splitlines() or [""]:
+        palavras = paragrafo.split()
+        if not palavras:
+            linhas.append("")
+            continue
+        atual = ""
+        for palavra in palavras:
+            candidato = f"{atual} {palavra}".strip()
+            if f.size(candidato)[0] <= width or not atual:
+                atual = candidato
+            else:
+                linhas.append(atual)
+                atual = palavra
+        if atual:
+            linhas.append(atual)
+    return linhas

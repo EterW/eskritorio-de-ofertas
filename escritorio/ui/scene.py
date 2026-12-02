@@ -15,8 +15,14 @@ from typing import Any
 
 import pygame
 
-from . import moveis, tema
+from . import moveis, natal, tema
 from .planta import (
+    JANELA_DX,
+    JANELA_Y,
+    PAINEL_METAS_X,
+    PAINEL_RELOGIO_X,
+    PAREDE_PASSO,
+    PAREDE_X0,
     ARQUIVOS,
     BEBEDOURO,
     COPA_BALCAO,
@@ -36,8 +42,8 @@ from .planta import (
     SALA_REUNIAO,
     mesas,
 )
-from .sprites.gerador import ESCALA, QH, QW, Sprites
-from .theme import COLORS, draw_panel, draw_text, wrap_lines
+from .sprites.gerador import ESCALA, QH, QW, Sprites, indice_quadro
+from .tema import COLORS, draw_panel, draw_text, wrap_lines
 from .vida import Ator, VidaEscritorio, assento
 
 # Parte da cena que aparece na janela (o topo do muro fica atrás da barra superior).
@@ -64,32 +70,66 @@ BALAO_TOM = {
     "discussao": ((255, 243, 214), (210, 150, 40), 2),
     "briga": ((255, 226, 222), (220, 70, 60), 2),
 }
-PAINEL_RELOGIO_X = 532
-PAINEL_METAS_X = 84
+HALO_VELOCIDADE = 5.0
+HALO_MARGEM = 6
+HALO_ALFA_MIN, HALO_ALFA_MAX = 90, 230
 RELOGIO_XY = (PAINEL_RELOGIO_X + 31, 72)
 
 
+PAUSAS = ("cafe", "telefone", "alongar", None)
+PAUSA_BLOCO_S = 25
+
+
 def pausa_sentado(ator: Ator, t: float) -> str | None:
-    """Quem está sentado e PARADO não fica estátua: toma café ou fala ao telefone.
+    """Quem está sentado e PARADO não fica estátua: café, telefone ou alongar.
 
     Alterna a cada ~25 s, com um desvio por agente (nem todos fazem o mesmo ao mesmo tempo).
     """
     if not ator.sentado or ator.paused or ator.status != "PARADO" or ator.fala is not None:
         return None
     desvio = sum(map(ord, ator.id))
-    bloco = int((t + desvio) // 25)
-    return ("cafe", "telefone", None)[(bloco + desvio) % 3]
+    bloco = int((t + desvio) // PAUSA_BLOCO_S)
+    return PAUSAS[(bloco + desvio) % len(PAUSAS)]
 
 
-def posicionar_rotulos(agentes: list[dict[str, Any]]) -> dict[str, pygame.Rect]:
+ICONE_RAIO = 9
+PILULA_W, PILULA_H = 56, 16
+
+
+def area_icone_estado(x: int, y: int, *, pausado: bool, status: str) -> pygame.Rect | None:
+    """Onde fica o ícone acima da cabeça (pausado, esperando você, aguardando IA, erro), ou None."""
+    topo = y - SPRITE_H - 2
+    if pausado:
+        rect = pygame.Rect(0, 0, PILULA_W, PILULA_H)
+    elif status in ("ESPERANDO APROVAÇÃO", "AGUARDANDO IA", "ERRO"):
+        rect = pygame.Rect(0, 0, 2 * ICONE_RAIO, 2 * ICONE_RAIO)
+    else:
+        return None
+    rect.center = (x, topo)
+    return rect
+
+
+CORPO_MARGEM_X, CORPO_MARGEM_Y = 12, 6  # o quadro do sprite tem margem transparente em volta do boneco
+
+
+def area_corpo(x: int, y: int) -> pygame.Rect:
+    """Onde o boneco desenhado em (x, y) realmente aparece (sem a margem transparente do quadro)."""
+    return pygame.Rect(x - SPRITE_W // 2, y - SPRITE_H + 2, SPRITE_W, SPRITE_H).inflate(-CORPO_MARGEM_X,
+                                                                                        -CORPO_MARGEM_Y)
+
+
+def posicionar_rotulos(agentes: list[dict[str, Any]],
+                       obstaculos: list[pygame.Rect] | tuple[pygame.Rect, ...] = ()) -> dict[str, pygame.Rect]:
     """Calcula onde fica o rótulo (nome + cargo) de cada agente sem sobrepor.
 
-    Começa logo abaixo do boneco; se colidir com um rótulo já posicionado ou
-    passar do limite inferior, tenta deslocar para os lados e depois para cima.
+    Começa logo abaixo do boneco; se colidir com um rótulo já posicionado, com
+    um ícone de estado (``obstaculos``) ou passar do limite inferior, tenta
+    deslocar para os lados e depois para cima.
     """
     fn = tema.fonte(tema.TAM_PEQ, negrito=True)
     fr = tema.fonte(tema.TAM_PEQ)
     colocados: dict[str, pygame.Rect] = {}
+    corpos = {str(a.get("id", "")): area_corpo(int(a.get("x", 0)), int(a.get("y", 0))) for a in agentes}
     ordem = sorted(agentes, key=lambda a: (int(a.get("y", 0)), int(a.get("x", 0))))
     for agente in ordem:
         x, y = int(agente.get("x", 0)), int(agente.get("y", 0))
@@ -97,24 +137,30 @@ def posicionar_rotulos(agentes: list[dict[str, Any]]) -> dict[str, pygame.Rect]:
         cargo = str(agente.get("role", ""))
         w = min(110, max(fn.size(nome)[0], fr.size(cargo)[0]) + 4) + 8
         h = 28
-        tentativas = [(0, 18), (-w // 2 - 10, 18), (w // 2 + 10, 18), (0, 32), (0, -h - 58)]
+        tentativas = [(0, 18), (-w // 2 - 10, 18), (w // 2 + 10, 18), (0, 32), (-w // 2 - 10, 32),
+                      (w // 2 + 10, 32), (-w // 2 - 14, -6), (w // 2 + 14, -6), (0, 46), (-w // 2 - 10, 46),
+                      (w // 2 + 10, 46), (0, -h - 58)]
+        dono = str(agente.get("id", ""))
+
+        def livre(rect: pygame.Rect) -> bool:
+            return (not any(rect.colliderect(o) for o in colocados.values())
+                    and not any(rect.colliderect(o) for o in obstaculos)
+                    and not any(rect.colliderect(c) for aid, c in corpos.items() if aid != dono))
+
         escolhido = None
         for dx, dy in tentativas:
             rect = pygame.Rect(x + dx - w // 2, y + dy, w, h)
-            if rect.bottom > ROTULO_Y_MAX:
-                continue
-            if any(rect.colliderect(outro) for outro in colocados.values()):
-                continue
-            escolhido = rect
-            break
+            if rect.bottom <= ROTULO_Y_MAX and livre(rect):
+                escolhido = rect
+                break
         if escolhido is None:  # último recurso: empurra até ficar livre
             rect = pygame.Rect(x - w // 2, min(y + 18, ROTULO_Y_MAX - h), w, h)
             for _ in range(40):
-                if not any(rect.colliderect(o) for o in colocados.values()):
+                if livre(rect):
                     break
                 rect.y -= h // 2
             escolhido = rect
-        colocados[str(agente.get("id", ""))] = escolhido
+        colocados[dono] = escolhido
     return colocados
 
 
@@ -132,6 +178,13 @@ class OfficeScene:
         # Relógio usado para janelas/relógio de parede (os testes fixam um horário).
         self.relogio: Callable[[], datetime] = datetime.now
         self._vida_interna: VidaEscritorio | None = None
+        # Agentes em destaque (ex.: quem está na etapa atual da análise de ofertas).
+        self._destacados: frozenset[str] = frozenset()
+        # Modo Natal: decoração e gorros criados só na primeira vez que o modo liga.
+        self._natal = False
+        self._gorros_natal: frozenset[str] = frozenset()
+        self._decoracao: natal.DecoracaoNatal | None = None
+        self._gorros: natal.Gorros | None = None
 
     # ------------------------------------------------------------------ API
 
@@ -144,6 +197,9 @@ class OfficeScene:
         mouse_pos: tuple[int, int] | None = None,
         vida: VidaEscritorio | None = None,
         agora: float | None = None,
+        destacados: frozenset[str] = frozenset(),
+        natal: bool = False,
+        gorros: frozenset[str] = frozenset(),
     ) -> list[tuple[str, pygame.Rect]]:
         agentes = snapshot.get("agents", []) or []
         if vida is None:
@@ -160,12 +216,26 @@ class OfficeScene:
         self._t_atual = t
         self.hitboxes = []
         surface.blit(self._fundo_estatico(), (0, 0))
+        self._natal, self._gorros_natal = natal, gorros
+        if natal:
+            self._deco().desenhar_fundo(surface, t)
         self._draw_whiteboard(surface, snapshot)
         moveis.relogio_parede(surface, RELOGIO_XY[0], RELOGIO_XY[1], self.relogio())
+        self._destacados = destacados
         self._draw_profundidade(surface, snapshot, vida, t, selected_id, mouse_pos)
         return list(self.hitboxes)
 
     # ------------------------------------------------------------------ fundo (cache)
+
+    def _deco(self) -> natal.DecoracaoNatal:
+        if self._decoracao is None:
+            self._decoracao = natal.DecoracaoNatal(self.width)
+        return self._decoracao
+
+    def _gorro(self) -> natal.Gorros:
+        if self._gorros is None:
+            self._gorros = natal.Gorros(self.sprites.escala)
+        return self._gorros
 
     def _fundo_estatico(self) -> pygame.Surface:
         periodo = moveis.periodo_do_dia(self.relogio().hour)
@@ -199,13 +269,13 @@ class OfficeScene:
 
     def _draw_walls(self, surface: pygame.Surface, periodo: str = "dia") -> None:
         pygame.draw.rect(surface, (21, 29, 45), (0, 0, self.width, 156))
-        for x in range(20, self.width - 20, 64):
+        for x in range(PAREDE_X0, self.width - PAREDE_X0, PAREDE_PASSO):
             pygame.draw.rect(surface, COLORS["wall"], (x, 30, 62, 120))
             pygame.draw.line(surface, (62, 78, 105), (x, 30), (x, 150))
             if x == PAINEL_METAS_X:
                 moveis.quadro_metas(surface, x + 8, 50)
             elif x != PAINEL_RELOGIO_X:
-                moveis.janela(surface, x + 8, 52, periodo)
+                moveis.janela(surface, x + JANELA_DX, JANELA_Y, periodo)
         pygame.draw.rect(surface, (40, 52, 74), (0, 150, self.width, 6))        # rodapé
 
     def _sala(self, surface: pygame.Surface, sala: pygame.Rect, porta: pygame.Rect,
@@ -272,10 +342,14 @@ class OfficeScene:
         sentados = {a.id for a in vida.atores.values() if a.sentado}
         trabalhando = {a.id for a in vida.atores.values() if a.sentado and a.status == "TRABALHANDO" and not a.paused}
 
-        for aid, mesa in mesas().items():
+        for indice, (aid, mesa) in enumerate(mesas().items()):
             sx, sy = mesa.x + 30, mesa.y + 2  # cadeira atrás do tampo (vale também para mesa vaga)
             add(sy - 1, lambda sx=sx, sy=sy: self._cadeira(surface, sx, sy))
             add(mesa.bottom, lambda m=mesa, a=aid: self._mesa(surface, m, a in trabalhando, t, a in sentados))
+            if self._natal:
+                add(mesa.bottom, lambda m=mesa, i=indice: self._deco().desenhar_mesa(surface, m, i))
+        if self._natal:
+            add(natal.PEGADA_ARVORE.bottom, lambda: self._deco().desenhar_arvore(surface, t))
         dx_, dy_ = assento("diretor")
         add(dy_ - 1, lambda: self._cadeira(surface, dx_, dy_, grande=True))
         add(MESA_DIRETOR.bottom, lambda: self._mesa_diretor(surface, "diretor" in trabalhando))
@@ -303,10 +377,12 @@ class OfficeScene:
             fn()
 
         # Por cima de tudo: rótulos, ícones de estado e balões de fala.
+        icones = [r for a in vida.atores.values()
+                  if (r := area_icone_estado(*a.pos_desenho(), pausado=a.paused, status=a.status)) is not None]
         rotulos = posicionar_rotulos([
             {**agentes.get(a.id, {}), "id": a.id, "x": a.pos_desenho()[0], "y": a.pos_desenho()[1]}
             for a in vida.atores.values()
-        ])
+        ], icones)
         for ator in vida.atores.values():
             self._rotulo(surface, ator, agentes.get(ator.id, {}), rotulos.get(ator.id), ator.id == selected_id)
             self._icone_estado(surface, ator, t)
@@ -379,10 +455,12 @@ class OfficeScene:
 
     def _agente(self, s: pygame.Surface, ator: Ator, selected_id: str | None) -> None:
         x, y = ator.pos_desenho()
-        anim = ator.animacao()
+        pausa = pausa_sentado(ator, self._t_atual)
+        anim = "alongando" if pausa == "alongar" else ator.animacao()
         fps = 8.0 if anim.startswith("andar") else (5.0 if anim in ("digitando", "falando") else 1.6)
         desvio = (sum(map(ord, ator.id)) % 7) * 0.13  # cada um respira num ritmo
         quadro = self.sprites.quadro(ator.id, anim, ator.t_anim + desvio, fps)
+        indice = indice_quadro(anim, ator.t_anim + desvio, fps)
         rect = pygame.Rect(x - SPRITE_W // 2, y - SPRITE_H + 2, SPRITE_W, SPRITE_H)
         if not ator.sentado:  # sombra no chão
             sombra = pygame.Surface((26, 8), pygame.SRCALPHA)
@@ -390,16 +468,28 @@ class OfficeScene:
             s.blit(sombra, (x - 13, y - 4))
         if ator.id == selected_id and not ator.sentado:
             pygame.draw.ellipse(s, tema.COR["destaque"], (x - 20, y - 6, 40, 12), 2)
+        if ator.id in self._destacados:
+            self._halo(s, rect, self._t_atual)
         if ator.paused:
             quadro = quadro.copy()
             quadro.fill((150, 150, 150, 255), special_flags=pygame.BLEND_RGBA_MULT)
         s.blit(quadro, rect.topleft)
-        pausa = pausa_sentado(ator, self._t_atual)
+        if self._natal and ator.id in self._gorros_natal:  # por cima do agente, preso ao topo da cabeça
+            gorro = self._gorro().superficie(anim, natal.balanco_pompom(self._t_atual, ator.id))
+            s.blit(gorro, natal.posicao_gorro(rect, anim, indice, self.sprites.escala))
         if pausa == "cafe":
             moveis.caneca_com_vapor(s, x + 9, y - 26, self._t_atual)
         elif pausa == "telefone":
             moveis.telefone(s, x + 8, y - 42, self._t_atual)
         self.hitboxes.append((ator.id, rect.inflate(-8, -6)))
+
+    def _halo(self, s: pygame.Surface, rect: pygame.Rect, t: float) -> None:
+        """Brilho pulsante atrás do agente que está trabalhando na etapa atual."""
+        pulso = 0.5 + 0.5 * math.sin(t * HALO_VELOCIDADE)
+        halo = pygame.Surface((rect.width + 2 * HALO_MARGEM, rect.height + 2 * HALO_MARGEM), pygame.SRCALPHA)
+        cor = (*tema.COR["natal_dourado"], int(HALO_ALFA_MIN + (HALO_ALFA_MAX - HALO_ALFA_MIN) * pulso))
+        pygame.draw.ellipse(halo, cor, halo.get_rect(), 3)
+        s.blit(halo, (rect.x - HALO_MARGEM, rect.y - HALO_MARGEM))
 
     def _rotulo(self, s: pygame.Surface, ator: Ator, dados: dict[str, Any], rect: pygame.Rect | None,
                 selecionado: bool) -> None:

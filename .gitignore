@@ -41,3 +41,11 @@ dist/
 .idea/
 .vscode/
 .claude/settings.local.json
+
+# ===== Dados pessoais do dono e saídas do app (não sobem para o GitHub) =====
+escritorio/relatorios/
+publicacoes.jsonl
+escritorio/dados/ofertas_inbox.txt
+
+# Pasta temporária das capturas de tela
+.captura_tmp/

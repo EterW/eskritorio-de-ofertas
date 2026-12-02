@@ -24,6 +24,7 @@ from .models import (
     NicheSignal,
     Offer,
     SaldoProvedor,
+    SocialMediaItem,
     TaskRecord,
     TestRun,
     TrendingTopic,

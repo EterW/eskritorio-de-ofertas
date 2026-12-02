@@ -1,0 +1,120 @@
+# Radar de Reclamações (Reclame Aqui) — docs/radar_reclamacoes.md
+#
+# O Radar lê só páginas públicas de empresa (/empresa/<slug>/) e as listas de
+# reclamações delas. Nunca /busca/, /respondendo/, /confieaqui/ nem /reclamar/.
+# Ritmo fixo, robots.txt respeitado, sem contornar bloqueio: se o site
+# bloquear, a plataforma passa para o modo assistido (página salva pelo dono).
+# Nenhum dado pessoal de consumidor é guardado.
+
+coleta:
+  automatica: false        # false = só modo assistido (importar página salva)
+  janela_dias: 3          # reclamações dos últimos N dias
+  intervalo_s: 3.0        # 1 requisição a cada N segundos
+  max_paginas: 10         # páginas por plataforma por execução
+  timeout_s: 20.0
+  user_agent: "apex-zero-radar/1.0 (+agente local de pesquisa; respeita robots.txt)"
+
+agendamento:
+  ativo: true
+  horario: "08:00"        # HH:MM, horário local
+
+ranking:
+  peso_volume: 35         # pesos da nota de oportunidade (somam 100)
+  peso_crescimento: 30
+  peso_plataformas: 15
+  peso_gravidade: 20
+  limite_graves: 0.4      # acima desta fração de graves a classe é ALERTA
+  minimo_reclamacoes: 3   # abaixo disso: DADOS INSUFICIENTES
+  oportunidade_min: 55    # nota mínima para OPORTUNIDADE
+  volume_referencia: 20   # volume de 7 dias que vale nota cheia
+
+# Plataformas: o Radar abre /empresa/<slug>/ e confirma o slug na primeira
+# execução. Slug não confirmado fica ativo: false.
+
+plataforma_hotmart:
+  nome: "Hotmart"
+  slug: "hotmart"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_kiwify:
+  nome: "Kiwify"
+  slug: "kiwify"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_eduzz:
+  nome: "Eduzz"
+  slug: "eduzz"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_monetizze:
+  nome: "Monetizze"
+  slug: "monetizze"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_braip:
+  nome: "Braip"
+  slug: "braip"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_ticto:
+  nome: "Ticto"
+  slug: "ticto"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_perfectpay:
+  nome: "Perfect Pay"
+  slug: "perfect-pay"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_lastlink:
+  nome: "Lastlink"
+  slug: "lastlink"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_cakto:
+  nome: "Cakto"
+  slug: "cakto"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_yampi:
+  nome: "Yampi"
+  slug: "yampi"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"
+
+plataforma_appmax:
+  nome: "Appmax"
+  slug: "appmax"
+  ativo: false
+  confirmado: false
+  modo: "assistido"     # automatico | assistido
+  motivo: "bloqueio: verificação do Cloudflare (HTTP 403) em 2026-12-02; termos de uso ilegíveis por automação"

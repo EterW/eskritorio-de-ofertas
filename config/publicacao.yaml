@@ -1,0 +1,31 @@
+# Publicação do agente Social Media — PASSO 5
+#
+# Padrão MANUAL com dry_run ligado: nada sai do computador sem confirmação
+# do dono. Nenhuma credencial entra neste arquivo — o token vem pelo
+# mecanismo de segredos do projeto.
+#
+# Modos por conta:
+#   manual      publica só quando o dono confirmar.
+#   agendado    publica no horário, mas só itens aprovados por humano.
+#   automatico  publica sozinho, só com zero bloqueia e zero aviso.
+#               Exige auto_confirmado: true na conta.
+#
+# Limites por conta:
+#   max_por_dia         posts por dia (a API do Instagram permite 100/24h).
+#   intervalo_min_min   minutos mínimos entre duas publicações.
+#   janela              HH:MM-HH:MM em UTC, horário em que pode publicar.
+
+modo_padrao: manual
+dry_run: true
+conector: instagram
+parar: false
+
+contas:
+  - nome: conta_principal
+    rede: instagram
+    modo: manual
+    auto_confirmado: false
+    max_por_dia: 5
+    intervalo_min_min: 60
+    janela: 09:00-21:00
+    id_publico: ""

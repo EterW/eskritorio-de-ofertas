@@ -32,10 +32,10 @@ def test_orchestrator_starts_simulated_agents_offline(repository, temp_settings,
                 snapshot = event.data
                 break
         assert snapshot is not None
-        # agentes_reais_habilitados=False (fixture): todos os 13 agentes simulados
+        # agentes_reais_habilitados=False (fixture): todos os 15 agentes simulados
         # (minerador, tendencias e analista_metricas voltam à simulação)
         ids = [a["id"] for a in snapshot["agents"]]
-        assert len(ids) == 13
+        assert len(ids) == 15
         assert len(set(ids)) == len(ids), "agente duplicado no snapshot"
         assert "analista_metricas" in ids
         assert snapshot["state"] == "IA DESLIGADA"

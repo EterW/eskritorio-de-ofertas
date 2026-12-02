@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import pygame
 
 from escritorio.ui.dashboard import draw_chat_panel, draw_dashboard, draw_toast
-from escritorio.ui.theme import BASE_HEIGHT, BASE_WIDTH, COLORS
+from escritorio.ui.tema import BASE_HEIGHT, BASE_WIDTH, COLORS
 
 
 SNAPSHOT = {

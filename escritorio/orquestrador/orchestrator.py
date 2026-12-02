@@ -12,6 +12,7 @@ import queue
 import threading
 import time
 from datetime import datetime, timedelta, timezone
+from collections.abc import Callable
 from typing import Any
 from sqlmodel import Session, select, func, delete
 
@@ -20,6 +21,8 @@ from ..dados.repository import Repository
 from ..dados.models import AgentLog
 from ..ia.comandos import COMANDOS_IA
 from ..ia.director import DirectorService
+from ..ia.nsi_comando import e_comando_nsi, interpretar_nsi
+from ..ia.client import OllamaClient
 from ..ia.provedores.base import NOMES_CURTOS
 from .agents import (
     AGENT_DEFINITIONS,
@@ -31,6 +34,8 @@ from .agents import (
 from .conversas import ServicoConversas, interpretar_resposta, prompt_conversa
 from .events import OfficeEvent
 from .messenger import COMANDOS_MSG, MessageError, MessageStore, MessengerService, load_messenger_config
+from .nsi_pipeline import PipelineNSI, RunnerPipelineNSI
+from .nsi_relatorio import GeradorRelatorioNSI
 from .offers import OfferCollector, simulate_candidates
 from .pipeline_auto import PipelineAutomatico
 from .agents import (
@@ -72,6 +77,23 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+
+
+FIM_PROGRESSO = object()  # marcador: a análise NSI acabou, o vigia pode sair
+
+
+def vigiar_progresso(fila: Any, emitir: Callable[[str, dict[str, Any]], None]) -> None:
+    """Traduz os eventos de progresso do pipeline NSI em eventos da UI até receber ``FIM_PROGRESSO``."""
+
+    while True:
+        evento = fila.get()
+        if evento is FIM_PROGRESSO:
+            return
+        try:
+            emitir("nsi_progresso", {"etapa": evento.etapa, "status": evento.status,
+                                     "mensagem": evento.mensagem, "resultado": evento.resultado})
+        except Exception:  # um evento perdido não pode matar o vigia nem deixar a fila sem leitor
+            logger.exception("Falha ao repassar progresso NSI")
 
 class OfficeOrchestrator:
     def __init__(
@@ -119,6 +141,9 @@ class OfficeOrchestrator:
         self._reports: ReportService | None = None
         self._messenger: MessengerService | None = None
         self._message_store: MessageStore | None = None
+        # Agente NSI (análise de ofertas): pipeline fora da thread da interface.
+        self._nsi_runner: RunnerPipelineNSI | None = None
+        self._nsi_task: asyncio.Task[Any] | None = None
 
     def start(self, timeout: float = 8.0) -> bool:
         """Inicia a thread do orquestrador e espera a inicialização local."""
@@ -291,6 +316,10 @@ class OfficeOrchestrator:
             try:
                 if command == "chat":
                     await self._handle_chat(str(payload))
+                elif command == "nsi":
+                    await self._handle_nsi(str(payload))
+                elif command == "cancelar_nsi":
+                    self.cancelar_nsi()
                 elif command == "toggle_agent":
                     self._toggle_agent(str(payload))
                 elif command == "snapshot":
@@ -453,6 +482,10 @@ class OfficeOrchestrator:
         self._schedule("fila_mensagens", None)
 
     async def _handle_chat(self, text: str) -> None:
+        # O comando NSI é determinístico: não passa pelo LLM.
+        if e_comando_nsi(text):
+            await self._handle_nsi(text)
+            return
         if self._director is None:
             return
         self._rh_trabalho(1.0)
@@ -492,6 +525,125 @@ class OfficeOrchestrator:
             except Exception as exc:
                 logger.exception("Erro no chat do Diretor")
                 self._emit("chat_error", {"text": str(exc)})
+
+    def submit_nsi(self, texto: str) -> None:
+        """Roda a análise de ofertas do agente NSI."""
+
+        self._schedule("nsi", texto)
+
+    def cancelar_nsi(self) -> None:
+        """Cancela a análise NSI em andamento."""
+
+        if self._nsi_runner is not None:
+            self._nsi_runner.cancelar()
+            self._emit("nsi_cancelado", {"texto": "Cancelamento pedido."})
+
+    async def _handle_nsi(self, texto: str) -> None:
+        """Interpreta ``NSI <url> [observações]`` e roda o pipeline.
+
+        O comando NSI não passa pelo Diretor (LLM): ele é determinístico.
+        O pipeline roda em thread própria, fora da thread da interface, e cada
+        evento de progresso vira um ``OfficeEvent`` na fila da UI.
+        """
+
+        parsed = interpretar_nsi(texto)
+        if isinstance(parsed, str):
+            self._emit("chat_reply", {"text": parsed, "action": "NSI_USO", "phase": 1, "local": True})
+            return
+
+        comando, _ = parsed
+
+        if self._nsi_runner is not None and self._nsi_runner.rodando:
+            self._emit(
+                "chat_reply",
+                {
+                    "text": "Já existe uma análise NSI rodando. Cancele antes de iniciar outra.",
+                    "action": "NSI_OCUPADO",
+                    "phase": 1,
+                    "local": True,
+                },
+            )
+            return
+
+        self._emit(
+            "nsi_iniciado",
+            {"url": comando.url, "nivel": comando.nivel, "observacoes": comando.observacoes},
+        )
+
+        # O NSI usa o Ollama local (nunca um provedor remoto): o LLM só
+        # organiza a leitura dos fatos coletados.
+        pipeline = PipelineNSI(
+            cliente_llm=OllamaClient(
+                self.settings.ollama_url,
+                self.settings.ollama_timeout_seconds,
+            ),
+            modelo_llm="qwen3:4b-instruct",
+            pocket_cap=self.settings.pocket_cap,
+        )
+        self._nsi_runner = RunnerPipelineNSI(pipeline)
+
+        vigia_thread = threading.Thread(target=vigiar_progresso, args=(pipeline.fila, self._emit),
+                                        name="nsi-progresso", daemon=True)
+        vigia_thread.start()
+
+        def rodar() -> None:
+            """Executa o pipeline e grava o relatório (tudo fora da UI)."""
+
+            try:
+                self._nsi_runner.iniciar(comando)  # type: ignore[union-attr]
+                self._nsi_runner.aguardar()  # type: ignore[union-attr]
+                resultado = self._nsi_runner.resultado  # type: ignore[union-attr]
+                if resultado is None:
+                    raise RuntimeError("O pipeline NSI não devolveu resultado.")
+
+                relatorio = GeradorRelatorioNSI(self.settings.reports_dir).gerar(resultado)
+                self._emit(
+                    "nsi_relatorio",
+                    {
+                        "caminho_md": str(relatorio.caminho_md),
+                        "caminho_json": str(relatorio.caminho_json),
+                        "ok": resultado.ok,
+                        "cancelado": resultado.cancelado,
+                        "erros": list(resultado.erros),
+                        "nota": resultado.veredito.nota if resultado.veredito else None,
+                        "classe": resultado.veredito.classe if resultado.veredito else None,
+                    },
+                )
+                self._emit(
+                    "chat_reply",
+                    {
+                        "text": self._texto_nsi(resultado, relatorio),
+                        "action": "NSI_RELATORIO",
+                        "phase": 1,
+                        "local": True,
+                    },
+                )
+            except Exception as exc:
+                logger.exception("Falha na análise NSI")
+                self._emit(
+                    "chat_reply",
+                    {"text": f"Falha na análise NSI: {exc}", "action": "NSI_ERRO", "phase": 1, "local": True},
+                )
+            finally:
+                pipeline.fila.put(FIM_PROGRESSO)  # o vigia termina junto com a análise
+
+        self._nsi_task = asyncio.create_task(asyncio.to_thread(rodar))
+        self._background_tasks.add(self._nsi_task)
+        self._nsi_task.add_done_callback(self._background_tasks.discard)
+
+    def _texto_nsi(self, resultado: Any, relatorio: Any) -> str:
+        """Resumo curto do resultado NSI para o chat."""
+
+        if resultado.cancelado:
+            return "Análise NSI cancelada."
+        if resultado.erros:
+            return "Análise NSI terminou com erro: " + "; ".join(resultado.erros[:3])
+        partes = [f"Análise NSI concluída. Relatório: {relatorio.caminho_md}"]
+        if resultado.veredito:
+            partes.append(f"Veredito: {resultado.veredito.classe} (nota {resultado.veredito.nota}/100).")
+        if resultado.orcamento and resultado.orcamento.orcamento_bruto.disponivel:
+            partes.append(f"Orçamento de teste: R$ {resultado.orcamento.orcamento_bruto.numero:.2f}.")
+        return " ".join(partes)
 
     async def _handle_import(self, filepath: str) -> None:
         """Processa comando /importar chamando o importador de métricas."""
@@ -1617,6 +1769,12 @@ class OfficeOrchestrator:
             await self._tendencias_real.shutdown()
         if self._analista_metricas_real:
             self._analista_metricas_real.stop()
+
+        # Cancelar a análise NSI em andamento (ela roda em thread própria).
+        if self._nsi_runner is not None:
+            self._nsi_runner.cancelar()
+        if self._nsi_task is not None:
+            self._nsi_task.cancel()
 
         # Cancelar tasks periódicas (snapshot e conversas)
         for periodica in (self._snapshot_task, self._conversas_task, self._pipeline_task, self._mensageiro_task,

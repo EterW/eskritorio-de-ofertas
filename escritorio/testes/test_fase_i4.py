@@ -83,9 +83,9 @@ def test_buscar_vaga_por_nome_cargo_e_area():
 
 def test_mesas_vagas_e_registro_de_equipe():
     assert sorted(ag.postos_livres()) == ["vaga_1", "vaga_2"]
-    assert ag.MAX_EQUIPE == 15
-    ag.registrar_agente({"id": "radar", "name": "Radar", "role": "Tendências"}, "vaga_1", ["x"])
-    assert ag.postos_livres() == ["vaga_2"] and ag.AGENT_POSITIONS["radar"] == ag.VAGAS["vaga_1"]
+    assert ag.MAX_EQUIPE == 17
+    ag.registrar_agente({"id": "pesquisador", "name": "Pesquisador", "role": "Tendências"}, "vaga_1", ["x"])
+    assert ag.postos_livres() == ["vaga_2"] and ag.AGENT_POSITIONS["pesquisador"] == ag.VAGAS["vaga_1"]
     with pytest.raises(ValueError):
         ag.registrar_agente({"id": "outro", "name": "O", "role": "r"}, "vaga_1")  # mesa ocupada
     ag.remover_agente("clonador")
@@ -93,7 +93,7 @@ def test_mesas_vagas_e_registro_de_equipe():
     with pytest.raises(ValueError):
         ag.remover_agente("verificador")              # núcleo nunca sai
     ag.restaurar_equipe_base()
-    assert "radar" not in ag.AGENT_POSITIONS and "clonador" in ag.AGENT_POSITIONS
+    assert "pesquisador" not in ag.AGENT_POSITIONS and "clonador" in ag.AGENT_POSITIONS
 
 
 def test_mesa_vaga_continua_desenhada_e_navegavel():
@@ -268,15 +268,15 @@ def test_contratado_entra_pela_porta_e_quem_sai_vai_ate_a_porta():
     vida = VidaEscritorio()
     base = [{"id": i, "status": "TRABALHANDO", "name": i} for i in ag.AGENT_POSITIONS]
     vida.sincronizar(base)
-    ag.registrar_agente({"id": "radar", "name": "Radar", "role": "Tendências"}, "vaga_1")
-    vida.sincronizar([*base, {"id": "radar", "status": "TRABALHANDO", "name": "Radar"}])
-    novo = vida.atores["radar"]
+    ag.registrar_agente({"id": "pesquisador", "name": "Pesquisador", "role": "Tendências"}, "vaga_1")
+    vida.sincronizar([*base, {"id": "pesquisador", "status": "TRABALHANDO", "name": "Pesquisador"}])
+    novo = vida.atores["pesquisador"]
     assert (int(novo.x), int(novo.y)) == PONTO_PORTA and novo.missao == "chegando"
     for _ in range(600):
         vida.atualizar(0.05)
-    assert vida.atores["radar"].missao is None and vida.atores["radar"].sentado
+    assert vida.atores["pesquisador"].missao is None and vida.atores["pesquisador"].sentado
     ag.remover_agente("clonador")
-    sem = [a for a in base if a["id"] != "clonador"] + [{"id": "radar", "status": "TRABALHANDO"}]
+    sem = [a for a in base if a["id"] != "clonador"] + [{"id": "pesquisador", "status": "TRABALHANDO"}]
     vida.sincronizar(sem)
     assert vida.atores["clonador"].missao == "saindo"
     assert vida.ultimos_dados["clonador"]["name"] == "clonador"

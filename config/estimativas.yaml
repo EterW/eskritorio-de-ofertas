@@ -1,0 +1,73 @@
+# Premissas do agente NSI (análise de ofertas)
+#
+# ATENÇÃO: todos os números aqui são PREMISSAS INICIAIS, não fatos.
+# Elas existem para a conta fechar; depois do primeiro teste, troque pelos
+# dados reais do seu Gerenciador de Anúncios. Todo relatório gerado pelo
+# agente rotula estes valores como "estimado".
+#
+# Nenhuma credencial entra neste arquivo.
+
+# ===== Margem (modo afiliado) =====
+# margem_por_venda = ticket x (1 - taxas - reembolso) - custo_produto - frete
+# As taxas/reembolso são frações (0.08 = 8%). No modo afiliado o "ticket"
+# usado é a comissão recebida, e custo_produto/frete ficam em 0.
+margem:
+  taxas: 0.08          # taxa de plataforma + pagamento (estimado)
+  reembolso: 0.05      # taxa de reembolso/cancelamento (estimado)
+  custo_produto: 0.0   # 0 no modo afiliado
+  frete: 0.0           # 0 no modo afiliado
+  lucro_desejado: 0.3  # 30% do lucro fica com o dono (o resto é reinvestido)
+
+# ===== Tráfego pago (premissas) =====
+ctr: 0.01              # 1% de cliques por impressão
+cvr: 0.02              # 2% de cliques que compram
+cpm: 20.0              # custo por mil impressões (R$)
+custo_por_click: 1.5   # referência para conta por clique
+
+# ===== Orçamento de teste =====
+orcamento:
+  n_criativos: 3                 # quantos criativos rodam juntos
+  k_cpa: 2.5                     # gastar 2,5x o CPA alvo antes de decidir
+  faixa_minima: 50.0             # piso do orçamento de teste (R$)
+  faixa_recomendada: 150.0       # orçamento recomendado (R$)
+  teto_pocket_cap: 150.0         # nunca ultrapassa a cota do bolso
+
+# ===== Veredito (pesos; somam 100) =====
+veredito:
+  sinal_escala: 25
+  margem_ticket: 25
+  risco: 20
+  facilidade_replicar: 15
+  saturacao: 15
+
+# Limiares das classes do veredito (nota 0 a 100)
+classes:
+  vale_testar: 70
+  teste_com_cautela: 45
+# Abaixo de "teste_com_cautela" a classe e NAO VALE.
+# Abaixo de 25 pontos de dados (soma dos pesos com dado real) a classe e
+# DADOS INSUFICIENTES, mesmo que a nota seja alta.
+
+# ===== Nível 3 — corte do Revisor de Risco =====
+# Cada item somado aqui reduz a nota final.
+risco:
+  penalidade_politica: 20
+  penalidade_legal: 15
+  penalidade_saturacao: 10
+  penalidade_oferta_fraca: 15
+
+# ===== Coletor =====
+coletor:
+  timeout_segundos: 15
+  user_agent: "apex-zero-nsi/1.0 (+agente local de analise de ofertas)"
+  max_links_funil: 5      # quantos links de checkout/carrinho seguir
+  max_html_bytes: 2000000 # teto de HTML lido por página
+
+# ===== Material original =====
+# O material so e produzido quando o botao de gerar e confirmado pelo dono.
+# Com perguntar_antes_de_gerar ligado, sem confirmacao o agente pergunta e
+# nao gera nada.
+material:
+  perguntar_antes_de_gerar: true
+  formato_padrao: "video"
+  palavra_cta: "EU QUERO"

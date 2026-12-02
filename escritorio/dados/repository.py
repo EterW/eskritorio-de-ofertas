@@ -28,6 +28,7 @@ from .models import (
     Offer,
     TaskRecord,
     DuracaoEtapa,
+    SocialMediaItem,
     TestRun,
     TrendingTopic,
 )
@@ -637,3 +638,60 @@ class Repository:
     def get_niche_signals_for_scoring(self, min_heat: float = 10.0) -> list[NicheSignal]:
         """Retorna sinais de nicho quentes para enriquecer o score."""
         return self.list_niche_signals(min_heat=min_heat, limit=20)
+
+    # ===== Agente Social Media =====
+
+    def upsert_social_media_item(self, item: SocialMediaItem) -> SocialMediaItem:
+        with Session(self.engine) as session:
+            existente = session.get(SocialMediaItem, item.id)
+            if existente is None:
+                session.add(item)
+                session.commit()
+                session.refresh(item)
+                session.expunge(item)
+                return item
+
+            for campo in (
+                "formato",
+                "tema",
+                "status",
+                "eh_afiliado",
+                "palavra_cta",
+                "link",
+                "midia_path",
+                "avisos",
+                "conteudo",
+                "relatorio_md",
+                "relatorio_json",
+            ):
+                setattr(existente, campo, getattr(item, campo))
+            existente.atualizado_em = datetime.now(timezone.utc)
+            session.add(existente)
+            session.commit()
+            session.refresh(existente)
+            session.expunge(existente)
+            return existente
+
+    def get_social_media_item(self, item_id: str) -> SocialMediaItem | None:
+        with Session(self.engine) as session:
+            item = session.get(SocialMediaItem, item_id)
+            if item is not None:
+                session.expunge(item)
+            return item
+
+    def list_social_media_items(
+        self,
+        status: str | None = None,
+        formato: str | None = None,
+        limit: int = 50,
+    ) -> list[SocialMediaItem]:
+        with Session(self.engine) as session:
+            statement = select(SocialMediaItem).order_by(SocialMediaItem.criado_em.desc()).limit(limit)
+            if status:
+                statement = statement.where(SocialMediaItem.status == status)
+            if formato:
+                statement = statement.where(SocialMediaItem.formato == formato)
+            rows = list(session.exec(statement))
+            for row in rows:
+                session.expunge(row)
+            return rows

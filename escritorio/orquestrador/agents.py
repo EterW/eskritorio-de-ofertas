@@ -33,6 +33,8 @@ AGENT_DEFINITIONS: list[dict[str, str]] = [
     {"id": "mensageiro", "name": "Mensageiro", "role": "Telegram e Discord"},
     {"id": "arquivista", "name": "Arquivista", "role": "Histórico e briefings"},
     {"id": "analista_metricas", "name": "Analista", "role": "Métricas e ROAS"},
+    {"id": "social", "name": "Social", "role": "Roteiros e posts"},
+    {"id": "radar", "name": "Radar", "role": "Reclamações"},
 ]
 
 # Agentes que têm versão REAL; quando os reais estão ligados, a versão simulada não roda.
@@ -56,6 +58,8 @@ AGENT_POSITIONS: dict[str, tuple[int, int]] = {
     "mensageiro": (555, 300),
     "arquivista": (175, 565),
     "analista_metricas": (440, 300),
+    "social": (505, 365),
+    "radar": (225, 245),  # agente 15 (Radar de Reclamações): mesa própria perto da copa
 }
 
 # ===== Equipe dinâmica (Fase I4: contratar e demitir) =====

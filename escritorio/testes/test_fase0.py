@@ -531,10 +531,10 @@ async def test_agentes_reais_habilitados_true_snapshot_tem_reais(monkeypatch):
             # O que importa: snapshot não tem duplicatas e status bate com agente real
 
             # Contagem única:
-            # AGENT_DEFINITIONS = 13 (inclui diretor e analista_metricas)
-            # com reais=True, os 3 com versão real não simulam: 10 simulados + 3 reais = 13
+            # AGENT_DEFINITIONS = 15 (inclui diretor, analista_metricas, social e radar)
+            # com reais=True, os 3 com versão real não simulam: 12 simulados + 3 reais = 15
             ids = [a["id"] for a in snapshot["agents"]]
-            assert len(ids) == 13
+            assert len(ids) == 15
             assert len(set(ids)) == len(ids), "agente duplicado no snapshot"
 
         finally:
@@ -593,9 +593,9 @@ async def test_agentes_reais_habilitados_false_minerador_tendencias_simulados(mo
             assert "minerador" in agent_ids
             assert "tendencias" in agent_ids
             # analista_metricas agora faz parte de AGENT_DEFINITIONS: com reais=False
-            # ele também roda simulado. Total: 13 simulados, sem duplicata.
+            # ele também roda simulado. Total: 15 simulados, sem duplicata.
             assert "analista_metricas" in agent_ids
-            assert len(agent_ids) == 13
+            assert len(agent_ids) == 15
             assert len(set(agent_ids)) == len(agent_ids)
 
             # Minerador e tendencias devem ter status de simulados

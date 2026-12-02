@@ -17,6 +17,12 @@ from ..orquestrador.agents import AGENT_POSITIONS, POSTOS
 CELULA = 8                      # lado de cada célula da grade de navegação
 LARGURA_CENA = 920
 ALTURA_CENA = 620
+# Parede do fundo: um painel a cada PAREDE_PASSO px; cada painel tem uma janela, exceto o do quadro de metas
+# e o do relógio.
+PAREDE_X0, PAREDE_PASSO = 20, 64
+PAINEL_RELOGIO_X = 532
+PAINEL_METAS_X = 84
+JANELA_DX, JANELA_Y, JANELA_W, JANELA_H = 8, 52, 46, 34
 PISO_Y_MIN = 182                # acima disso é parede (exceto dentro da sala de reunião)
 
 SALA_REUNIAO = pygame.Rect(615, 92, 260, 175)

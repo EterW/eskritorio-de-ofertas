@@ -1,0 +1,76 @@
+# Fontes de ofertas do agente NSI
+#
+# COMO ESTE ARQUIVO É USADO
+# O agente NSI lê este arquivo para saber onde procurar ofertas e — mais
+# importante — COMO cada fonte pode ser acessada. O relatório final (seção 10,
+# "Como cada fonte foi acessada") sai daqui, palavra por palavra.
+#
+# Nenhuma credencial entra neste arquivo. Quando a fonte exige login, a forma
+# de acesso é o dono colar o link do anúncio no chat ou em
+# escritorio/dados/ofertas_inbox.txt.
+#
+# Campos de cada fonte:
+#   id                  identificador curto (usado no código e no relatório)
+#   nome                nome que aparece no relatório
+#   url                 endereço oficial da fonte
+#   metodo              como o acesso acontece
+#   ativa               false deixa a fonte fora da varredura
+#   exige_login         true = a fonte pede conta para mostrar o conteúdo
+#   bloqueia_automacao  true = a fonte recusa acesso automatizado
+#   observacao          detalhe do bloqueio, para o relatório
+
+# ===== Biblioteca de Anúncios da Meta =====
+# A API oficial da Meta não expõe os anúncios comerciais do Brasil — o
+# Ad Library cobre só anúncios políticos e de interesse social nos EUA. O
+# conteúdo do Brasil aparece na interface web, que pede login. Sem API, sem
+# automação: o dono cola a URL do anúncio que achou.
+meta_ads_library:
+  id: meta_ads_library
+  nome: "Biblioteca de Anúncios da Meta"
+  url: "https://www.facebook.com/ads/library/"
+  metodo: "colagem manual de URL pelo dono"
+  ativa: true
+  exige_login: true
+  bloqueia_automacao: true
+  observacao: "A API oficial nao cobre anuncios comerciais do Brasil; a interface web pede login"
+
+# ===== Google Ads Transparency Center =====
+# Página pública, sem login obrigatório para ver anúncios de anunciantes
+# específicos. A navegação é por app web com JavaScript, então o agente não
+# consegue varrer os resultados: o dono cola a URL do anúncio.
+google_ads_transparency:
+  id: google_ads_transparency
+  nome: "Google Ads Transparency Center"
+  url: "https://adstransparency.google.com/"
+  metodo: "colagem manual de URL pelo dono"
+  ativa: true
+  exige_login: false
+  bloqueia_automacao: true
+  observacao: "Pagina publica, mas os resultados so carregam por JavaScript no app web"
+
+# ===== TikTok Creative Center =====
+# Página pública para os tops de anúncios, com carga por JavaScript e sem
+# endpoint estável para automação. O dono cola a URL.
+tiktok_creative_center:
+  id: tiktok_creative_center
+  nome: "TikTok Creative Center"
+  url: "https://ads.tiktok.com/business/creativecenter/"
+  metodo: "colagem manual de URL pelo dono"
+  ativa: true
+  exige_login: false
+  bloqueia_automacao: true
+  observacao: "Resultados carregados por JavaScript; sem endpoint publico estavel para varrer"
+
+# ===== Marketplaces públicos de infoproduto =====
+# Hotmart, Kiwify, Eduzz e Monetizze têm páginas de produto públicas, e o
+# agente consegue ler a página do produto com o fetcher local. A listagem
+# (a vitrine) é o que exige JavaScript ou login em cada plataforma.
+marketplaces_infoproduto:
+  id: marketplaces_infoproduto
+  nome: "Marketplaces publicos de infoproduto"
+  url: "https://hotmart.com/"
+  metodo: "leitura direta da pagina de produto pelo fetcher local"
+  ativa: true
+  exige_login: false
+  bloqueia_automacao: false
+  observacao: "A pagina de produto e publica e legivel; a vitrine/listagem de cada plataforma exige login ou JavaScript"

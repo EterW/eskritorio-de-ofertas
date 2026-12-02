@@ -11,6 +11,10 @@ Folha de sprites (uma linha por animação, quadros de 18×26):
     4 andar_dir    (4)
     5 digitando    (2, sentado atrás da mesa, mãos no teclado)
     6 falando      (2, boca e gesto)
+    7 alongando    (2, sentado, braços para cima: pausa)
+
+Cada função tem um item na mão (prancheta, calculadora, gráfico, lupa) e a
+roupa tem sombra lateral; tudo com as cores da paleta global (≤ 24).
 
 PNGs gerados ficam em ``sprites/cache/``. Se existir ``sprites/custom/<id>.png``
 com o mesmo layout, ele tem prioridade (o usuário pode desenhar os próprios).
@@ -27,7 +31,7 @@ import pygame
 PASTA = Path(__file__).resolve().parent
 PASTA_CACHE = PASTA / "cache"
 PASTA_CUSTOM = PASTA / "custom"
-VERSAO = 4  # muda quando o desenho muda (invalida o cache)
+VERSAO = 5  # muda quando o desenho muda (invalida o cache)
 
 W, H = 16, 24            # grade do desenho
 QW, QH = W + 2, H + 2    # quadro com contorno
@@ -41,6 +45,7 @@ ANIMACOES: dict[str, tuple[int, int]] = {  # nome -> (linha, nº de quadros)
     "andar_dir": (4, 4),
     "digitando": (5, 2),
     "falando": (6, 2),
+    "alongando": (7, 2),
 }
 COLUNAS = 4
 
@@ -70,7 +75,8 @@ class Visual:
     pele: int
     cabelo: int
     estilo: str            # "curto" | "longo" | "coque" | "careca"
-    acessorio: str = ""    # "oculos" | "headset" | "prancheta" | "gravata" | ""
+    acessorio: str = ""    # na cabeça/corpo: "oculos" | "headset" | "gravata" | ""
+    item: str = ""         # na mão: "prancheta" | "calculadora" | "grafico" | "lupa" | ""
 
 
 VISUAIS: dict[str, Visual] = {
@@ -78,15 +84,17 @@ VISUAIS: dict[str, Visual] = {
     "minerador": Visual("prospeccao", 0, 1, "curto"),
     "tendencias": Visual("prospeccao", 2, 0, "longo"),
     "funil": Visual("analise", 0, 2, "coque"),
-    "numeros": Visual("analise", 1, 3, "careca", "oculos"),
-    "analista_metricas": Visual("analise", 2, 0, "curto", "oculos"),
-    "verificador": Visual("qualidade", 0, 0, "curto", "prancheta"),
-    "compliance": Visual("qualidade", 1, 2, "longo", "prancheta"),
+    "numeros": Visual("analise", 1, 3, "careca", "oculos", "calculadora"),
+    "analista_metricas": Visual("analise", 2, 0, "curto", "oculos", "grafico"),
+    "verificador": Visual("qualidade", 0, 0, "curto", item="prancheta"),
+    "compliance": Visual("qualidade", 1, 2, "longo", item="prancheta"),
     "clonador": Visual("criacao", 2, 1, "coque"),
     "professor": Visual("criacao", 0, 3, "curto", "oculos"),
-    "tesoureiro": Visual("operacao", 1, 0, "careca"),
+    "tesoureiro": Visual("operacao", 1, 0, "careca", item="calculadora"),
     "mensageiro": Visual("operacao", 0, 1, "curto", "headset"),
     "arquivista": Visual("operacao", 2, 2, "longo", "oculos"),
+    "social": Visual("criacao", 1, 1, "longo", "headset"),
+    "radar": Visual("prospeccao", 2, 3, "curto", "oculos", "lupa"),
 }
 VISUAL_PADRAO = Visual("operacao", 0, 0, "curto")
 
@@ -143,8 +151,8 @@ def _cabeca_frente(g: _Grade, v: Visual, c: dict[str, Cor], dy: int, boca_aberta
         g.ret(4, 2 + dy, 8, 1, c["pele"])
         g.p(3, 5 + dy, c["pele"])
         g.p(12, 5 + dy, c["pele"])
-    g.p(6, 5 + dy, ESCURO)                     # olhos
-    g.p(9, 5 + dy, ESCURO)
+    g.ret(6, 5 + dy, 1, 2, ESCURO)             # olhos (2 px: leem melhor em escala 2x)
+    g.ret(9, 5 + dy, 1, 2, ESCURO)
     if boca_aberta:
         g.ret(7, 7 + dy, 2, 2, BOCA)
     else:
@@ -177,6 +185,8 @@ def _cabeca_costas(g: _Grade, v: Visual, c: dict[str, Cor], dy: int) -> None:
 
 def _tronco(g: _Grade, v: Visual, c: dict[str, Cor], dy: int, frente: bool) -> None:
     g.ret(3, 10 + dy, 10, 6, c["camisa"])
+    g.ret(3, 11 + dy, 1, 4, c["sombra"])       # lado do corpo na sombra (luz vem da direita)
+    g.ret(12, 14 + dy, 1, 1, c["sombra"])
     g.ret(3, 15 + dy, 10, 1, c["sombra"])
     if frente:
         g.ret(6, 10 + dy, 4, 1, c["pele"])     # gola
@@ -194,6 +204,44 @@ def _bracos(g: _Grade, c: dict[str, Cor], dy: int, balanco: int, gesto: bool = F
     else:
         g.ret(13, 10 + dy, 2, 5 - balanco, c["sombra"])
         g.ret(13, 15 + dy - balanco, 2, 1, c["pele"])
+
+
+def _item_frente(g: _Grade, v: Visual) -> None:
+    """Item da função na mão direita (lado direito do sprite)."""
+    if v.item == "prancheta":
+        g.ret(12, 12, 3, 4, PAPEL)
+        g.ret(13, 11, 1, 1, ESCURO)
+        g.ret(12, 13, 2, 1, ESCURO)
+    elif v.item == "calculadora":
+        g.ret(12, 12, 3, 5, ESCURO)
+        g.ret(12, 12, 3, 1, PAPEL)             # visor
+        g.p(12, 14, PAPEL)
+        g.p(14, 14, PAPEL)
+        g.p(13, 16, PAPEL)
+    elif v.item == "grafico":
+        g.ret(11, 11, 4, 5, PAPEL)
+        g.ret(11, 15, 1, 1, GRAVATA)           # barras subindo
+        g.ret(12, 14, 1, 2, GRAVATA)
+        g.ret(13, 13, 1, 3, GRAVATA)
+        g.ret(14, 12, 1, 4, GRAVATA)
+    elif v.item == "lupa":
+        g.ret(11, 9, 4, 4, ESCURO)             # aro
+        g.ret(12, 10, 2, 2, PAPEL)             # lente
+        g.ret(13, 13, 1, 3, ESCURO)            # cabo até a mão
+
+
+def _item_lado(g: _Grade, v: Visual, bx: int, dy: int) -> None:
+    if v.item == "prancheta":
+        g.ret(bx - 2, 13 + dy, 3, 4, PAPEL)
+    elif v.item == "calculadora":
+        g.ret(bx - 2, 13 + dy, 3, 4, ESCURO)
+        g.ret(bx - 2, 13 + dy, 3, 1, PAPEL)
+    elif v.item == "grafico":
+        g.ret(bx - 2, 12 + dy, 3, 4, PAPEL)
+        g.ret(bx - 1, 14 + dy, 1, 2, GRAVATA)
+    elif v.item == "lupa":
+        g.ret(bx - 2, 12 + dy, 3, 3, ESCURO)
+        g.p(bx - 1, 13 + dy, PAPEL)
 
 
 def _pernas_frente(g: _Grade, quadro: int) -> None:
@@ -231,6 +279,7 @@ def _corpo_lado(v: Visual, c: dict[str, Cor], quadro: int) -> _Grade:
         g.ret(8, 4 + dy, 2, 3, ESCURO)
     # tronco
     g.ret(5, 10 + dy, 6, 6, c["camisa"])
+    g.ret(10, 11 + dy, 1, 4, c["sombra"])
     g.ret(5, 15 + dy, 6, 1, c["sombra"])
     if v.acessorio == "gravata":
         g.ret(5, 10 + dy, 1, 4, GRAVATA)
@@ -248,9 +297,22 @@ def _corpo_lado(v: Visual, c: dict[str, Cor], quadro: int) -> _Grade:
     bx = {0: 7, 1: 5, 2: 7, 3: 9}[quadro]
     g.ret(bx, 10 + dy, 2, 5, c["sombra"])
     g.ret(bx, 15 + dy, 2, 1, c["pele"])
-    if v.acessorio == "prancheta":
-        g.ret(bx - 2, 13 + dy, 3, 4, PAPEL)
+    _item_lado(g, v, bx, dy)
     return g
+
+
+def topo_cabeca(anim: str, quadro: int) -> int:
+    """Linha da grade 16×24 onde começa a cabeça neste quadro (o mesmo ``dy`` usado em ``_desenhar``).
+
+    É a âncora do gorro de Natal: acompanha a respiração, o passo e o alongamento.
+    """
+    if anim == "idle_baixo":
+        return quadro % 2
+    if anim == "alongando":
+        return 1 - quadro % 2
+    if anim.startswith("andar"):
+        return 1 if quadro in (1, 3) else 0
+    return 0
 
 
 def _desenhar(v: Visual, anim: str, quadro: int) -> _Grade:
@@ -271,6 +333,18 @@ def _desenhar(v: Visual, anim: str, quadro: int) -> _Grade:
         g.ret(4, 14 + (quadro % 2), 2, 1, c["pele"])      # mãos alternam no teclado
         g.ret(10, 15 - (quadro % 2), 2, 1, c["pele"])
         g.ret(4, 16, 8, 3, CALCA)
+        return g
+
+    if anim == "alongando":
+        # Sentado, braços esticados para cima (pausa): o corpo sobe 1 px no segundo quadro.
+        dy = -(quadro % 2)
+        _cabeca_frente(g, v, c, dy + 1, False)
+        _tronco(g, v, c, dy + 1, frente=True)
+        g.ret(1, 2 + dy, 2, 9, c["sombra"])
+        g.ret(13, 2 + dy, 2, 9, c["sombra"])
+        g.ret(1, 1 + dy, 2, 1, c["pele"])
+        g.ret(13, 1 + dy, 2, 1, c["pele"])
+        g.ret(4, 17, 8, 3, CALCA)
         return g
 
     if anim == "andar_cima":
@@ -299,9 +373,8 @@ def _desenhar(v: Visual, anim: str, quadro: int) -> _Grade:
         _tronco(g, v, c, dy, frente=True)
         _bracos(g, c, dy, {0: 0, 1: 1, 2: 0, 3: -1}[quadro])
         _pernas_frente(g, quadro)
-    if v.acessorio == "prancheta" and anim != "falando":
-        g.ret(12, 12, 3, 4, PAPEL)
-        g.ret(13, 11, 1, 1, ESCURO)
+    if anim != "falando":
+        _item_frente(g, v)
     return g
 
 
@@ -382,7 +455,12 @@ class Sprites:
 
     def quadro(self, agent_id: str, anim: str, t: float, fps: float = 6.0) -> pygame.Surface:
         lista = self.quadros(agent_id, anim)
-        return lista[int(t * fps) % len(lista)]
+        return lista[indice_quadro(anim, t, fps)]
+
+
+def indice_quadro(anim: str, t: float, fps: float) -> int:
+    """Qual quadro da animação está na tela no instante ``t`` (o gorro usa o mesmo índice)."""
+    return int(t * fps) % ANIMACOES.get(anim, ANIMACOES["idle_baixo"])[1]
 
 
 def cores_da_folha(folha: pygame.Surface) -> set[Cor]:

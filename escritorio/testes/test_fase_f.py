@@ -371,7 +371,7 @@ def test_assistente_telegram_detectar_e_usar_chat():
     # Sem chat escolhido, "Enviar teste" fica desligado (sem clicável).
     assert not any(c.acao == "msg" and c.dado == ("msg_teste", "telegram") for c in q.clicaveis)
     textos = [t for reg, _, t in q.textos if reg == "painel"]
-    assert "Reinicie o escritório para aplicar a nova chave." in textos
+    assert "Reinicie o app para aplicar a chave." in textos
     assert "Token encontrado · falta escolher o chat" in textos
 
 

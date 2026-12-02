@@ -277,3 +277,27 @@ class DuracaoEtapa(SQLModel, table=True):
     duracao_s: float
     sucesso: bool = Field(default=True)
     criado_em: datetime = Field(default_factory=utc_now, index=True)
+
+
+class SocialMediaItem(SQLModel, table=True):
+    """Roteiro, carrossel ou legenda gerado pelo agente Social Media.
+
+    Guarda o conteúdo já validado pelo esquema (PASSO 2) e o resultado do
+    linter (PASSO 3). Nada de credencial entra aqui.
+    """
+    __tablename__ = "social_media_items"
+
+    id: str = Field(primary_key=True, index=True)
+    formato: str = Field(index=True)  # video | carrossel | legenda
+    tema: str = Field(default="", index=True)
+    status: str = Field(default="rascunho", index=True)  # rascunho | aprovado | rejeitado
+    eh_afiliado: bool = Field(default=False)
+    palavra_cta: str = Field(default="ORBITA")
+    link: str = Field(default="link da bio")
+    midia_path: str = Field(default="")
+    avisos: str = Field(default="")  # JSON list de achados
+    conteudo: str = Field(default="")  # JSON do item validado pelo esquema
+    relatorio_md: str = Field(default="")
+    relatorio_json: str = Field(default="")
+    criado_em: datetime = Field(default_factory=utc_now, index=True)
+    atualizado_em: datetime = Field(default_factory=utc_now, index=True)

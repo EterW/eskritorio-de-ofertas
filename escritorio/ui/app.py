@@ -55,7 +55,7 @@ from .barra import draw_ajuda, draw_barra_ferramentas, draw_resultado
 from .painel_squads import draw_squads
 from .scene import CARTAO, CENA_RECORTE_Y, OfficeScene, draw_agent_detail
 from .vida import VidaEscritorio
-from .theme import BASE_HEIGHT, BASE_WIDTH
+from .tema import BASE_HEIGHT, BASE_WIDTH
 
 # Deslocamento vertical entre as coordenadas da cena e as da janela base.
 CENA_DY = tema.MAPA_Y - CENA_RECORTE_Y

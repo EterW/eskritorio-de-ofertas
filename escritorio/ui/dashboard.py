@@ -1006,7 +1006,7 @@ TIPOS_ENVIO_TEXTO: list[tuple[str, str]] = [
 ]
 CMD_TELEGRAM = 'setx TELEGRAM_BOT_TOKEN "SEU_TOKEN"'
 CMD_DISCORD = 'setx DISCORD_WEBHOOK_URL "SUA_URL"'
-AVISO_REINICIAR = "Reinicie o escritório para aplicar a nova chave."
+AVISO_REINICIAR = "Reinicie o app para aplicar a chave."
 ESTADO_MSG_TEXTO = {"PENDENTE": "na fila", "ENVIADA": "enviada", "FALHOU": "falhou", "BLOQUEADA": "bloqueada"}
 ESTADO_MSG_COR = {"PENDENTE": "alerta", "ENVIADA": "sucesso", "FALHOU": "erro", "BLOQUEADA": "texto_2"}
 
